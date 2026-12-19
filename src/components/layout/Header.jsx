@@ -12,7 +12,7 @@ import {
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { MegaMenu } from "@/components/layout/MegaMenu";
 import { MobileNav } from "@/components/layout/MobileNav";
-import { SearchBar } from "@/components/layout/SearchBar";
+import { SearchOverlay } from "@/components/layout/SearchOverlay";
 import { MEGA_GROUPS, NAV_LINKS } from "@/data/nav";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,7 @@ export function Header() {
   const { count, wishlist, openCart } = useStore();
   const [openGroup, setOpenGroup] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileSearch, setMobileSearch] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [compact, setCompact] = useState(false);
 
   useEffect(() => {
@@ -89,7 +89,7 @@ export function Header() {
                     onFocus={() => setOpenGroup(group.label)}
                     aria-expanded={openGroup === group.label}
                     className={cn(
-                      "flex items-center gap-1 whitespace-nowrap py-3 text-[12px] font-medium transition-colors",
+                      "flex items-center gap-1 whitespace-nowrap py-3 text-[14px] font-medium transition-colors",
                       openGroup === group.label ? "text-accent" : "text-foreground hover:text-accent"
                     )}
                   >
@@ -103,7 +103,7 @@ export function Header() {
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    className="flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-border px-2.5 py-1.5 text-[12px] font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                    className="flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-border px-3 py-1.5 text-[14px] font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
                   >
                     <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.75} />
                     עוד
@@ -129,14 +129,19 @@ export function Header() {
             )}
           </nav>
 
-          <div className="hidden w-44 shrink-0 md:block lg:w-52">
-            <SearchBar />
-          </div>
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="hidden h-9 w-44 shrink-0 items-center gap-2 border border-border bg-secondary/60 px-3 text-right text-[13px] text-muted-foreground transition-colors hover:border-primary hover:bg-background md:flex lg:w-52"
+          >
+            <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            <span className="truncate">חיפוש צבע, מותג או נייר</span>
+          </button>
 
           <div className="ms-auto flex shrink-0 items-center gap-1 sm:gap-2">
             <button
               type="button"
-              onClick={() => setMobileSearch((value) => !value)}
+              onClick={() => setSearchOpen(true)}
               aria-label="חיפוש"
               className="grid h-9 w-9 place-items-center text-foreground md:hidden"
             >
@@ -198,14 +203,10 @@ export function Header() {
           </div>
         </div>
 
-        {mobileSearch && (
-          <div className="border-t border-border px-5 py-3 md:hidden">
-            <SearchBar autoFocus />
-          </div>
-        )}
       </div>
 
       <MobileNav open={mobileOpen} onOpenChange={setMobileOpen} />
+      <SearchOverlay open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   );
 }

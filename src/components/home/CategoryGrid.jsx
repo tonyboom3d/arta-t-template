@@ -47,22 +47,23 @@ export function CategoryGrid() {
 
   return (
     <section className="mx-auto w-full max-w-[1600px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">לפי קטגוריה</h2>
-          <p className="mt-2 max-w-lg text-sm text-muted-foreground">
-            המדפים שמכסים את כל תהליך העבודה, מהיסוד הראשון ועד הזיגוג האחרון.
-          </p>
-          <Link
-            to="/shop"
-            className="group mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-foreground hover:text-accent"
-          >
-            לכל המוצרים
-            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" strokeWidth={2} />
-          </Link>
-        </div>
+      <div>
+        <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">לפי קטגוריה</h2>
+        <p className="mt-2 max-w-lg text-sm text-muted-foreground">
+          המדפים שמכסים את כל תהליך העבודה, מהיסוד הראשון ועד הזיגוג האחרון.
+        </p>
+      </div>
 
-        <div className="flex shrink-0 items-center gap-2 pt-1">
+      <div className="mt-3 flex items-center justify-between gap-4">
+        <Link
+          to="/shop"
+          className="group inline-flex items-center gap-1.5 text-[11px] font-semibold text-foreground hover:text-accent"
+        >
+          לכל הקטגוריות
+          <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" strokeWidth={2} />
+        </Link>
+
+        <div className="flex shrink-0 items-center gap-2">
           <button type="button" onClick={() => go(-1)} disabled={edges.start} aria-label="הקטגוריה הקודמת" className={arrowClass}>
             <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
           </button>
