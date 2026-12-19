@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Heart, LayoutGrid, Menu, Search, ShoppingBag, User } from "lucide-react";
+import { ChevronDown, Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -103,9 +103,8 @@ export function Header() {
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    className="flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-border px-3 py-1.5 text-[14px] font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                    className="flex shrink-0 items-center gap-1 whitespace-nowrap py-3 text-[14px] font-medium text-accent transition-colors hover:text-accent/80"
                   >
-                    <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.75} />
                     עוד
                     <ChevronDown className="h-3 w-3" strokeWidth={2} />
                   </button>
@@ -150,7 +149,7 @@ export function Header() {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button type="button" aria-label="החשבון שלי" className="hidden h-9 w-9 place-items-center text-foreground hover:text-accent sm:grid">
+                <button type="button" aria-label="החשבון שלי" className="hidden h-9 w-9 place-items-center text-accent hover:text-accent/80 sm:grid">
                   <User className="h-5 w-5" strokeWidth={1.5} />
                 </button>
               </DropdownMenuTrigger>
@@ -177,7 +176,7 @@ export function Header() {
             <Link
               to="/wishlist"
               aria-label={`מועדפים, ${wishlist.length} שמורים`}
-              className="relative grid h-9 w-9 place-items-center text-foreground hover:text-accent"
+              className="relative grid h-9 w-9 place-items-center text-accent hover:text-accent/80"
             >
               <Heart className="h-5 w-5" strokeWidth={1.5} />
               {wishlist.length > 0 && (
@@ -191,11 +190,11 @@ export function Header() {
               type="button"
               onClick={openCart}
               aria-label={`סל קניות, ${count} פריטים`}
-              className="relative grid h-9 w-9 place-items-center text-foreground hover:text-accent"
+              className="relative grid h-9 w-9 place-items-center text-accent hover:text-accent/80"
             >
               <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
               {count > 0 && (
-                <span className="absolute -left-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-semibold tabular-nums text-accent-foreground">
+                <span className="absolute -left-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-foreground px-1 text-[10px] font-semibold tabular-nums text-background">
                   {count}
                 </span>
               )}
