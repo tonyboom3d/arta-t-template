@@ -149,7 +149,7 @@ export function Header() {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button type="button" aria-label="החשבון שלי" className="hidden h-9 w-9 place-items-center text-accent hover:text-accent/80 sm:grid">
+                <button type="button" aria-label="החשבון שלי" className="hidden h-9 w-9 place-items-center text-foreground hover:text-accent sm:grid">
                   <User className="h-5 w-5" strokeWidth={1.5} />
                 </button>
               </DropdownMenuTrigger>
@@ -176,7 +176,7 @@ export function Header() {
             <Link
               to="/wishlist"
               aria-label={`מועדפים, ${wishlist.length} שמורים`}
-              className="relative grid h-9 w-9 place-items-center text-accent hover:text-accent/80"
+              className="relative grid h-9 w-9 place-items-center text-foreground hover:text-accent"
             >
               <Heart className="h-5 w-5" strokeWidth={1.5} />
               {wishlist.length > 0 && (
@@ -190,7 +190,7 @@ export function Header() {
               type="button"
               onClick={openCart}
               aria-label={`סל קניות, ${count} פריטים`}
-              className="relative grid h-9 w-9 place-items-center text-accent hover:text-accent/80"
+              className="relative grid h-9 w-9 place-items-center text-foreground hover:text-accent"
             >
               <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
               {count > 0 && (
