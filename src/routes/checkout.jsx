@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Image } from "@/components/ui/image";
+import { base44 } from "@/api/base44Client";
 import { FreeShippingMeter } from "@/components/cart/FreeShippingMeter";
 import { imageFor } from "@/lib/images";
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, money } from "@/lib/format";
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/checkout")({
 const FIELDS = [
   { id: "name", label: "שם מלא", placeholder: "דנה כהן", type: "text", autoComplete: "name" },
   { id: "email", label: "אימייל", placeholder: "dana@studio.co.il", type: "email", autoComplete: "email" },
+  { id: "phone", label: "טלפון", placeholder: "050-0000000", type: "tel", autoComplete: "tel" },
   { id: "address", label: "כתובת", placeholder: "הרצל 14, תל אביב", type: "text", autoComplete: "street-address" },
   { id: "city", label: "עיר", placeholder: "תל אביב", type: "text", autoComplete: "address-level2" },
   { id: "postal", label: "מיקוד", placeholder: "6521117", type: "text", autoComplete: "postal-code" },
@@ -31,17 +33,37 @@ const FIELDS = [
 
 function CheckoutPage() {
   const { cart, subtotal, clearCart, count } = useStore();
-  const [form, setForm] = useState({ name: "", email: "", address: "", city: "", postal: "", country: "ישראל" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", address: "", city: "", postal: "", country: "ישראל" });
   const [placed, setPlaced] = useState(null);
 
   const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault();
     const reference = `ARTA-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+    const items = cart.map((item) => ({
+      name: item.name,
+      slug: item.slug,
+      size: item.size || "",
+      qty: item.qty,
+      price: item.price,
+    }));
     setPlaced({ reference, total: subtotal + shipping, items: cart, name: form.name, email: form.email });
     clearCart();
     window.scrollTo({ top: 0, behavior: "smooth" });
+    await base44.entities.Order.create({
+      order_number: reference,
+      customer_name: form.name,
+      phone: form.phone,
+      email: form.email,
+      city: form.city,
+      address: `${form.address}, ${form.city} ${form.postal}`,
+      items,
+      subtotal,
+      shipping,
+      total: subtotal + shipping,
+      status: "processing",
+    }).catch(() => {});
   };
 
   if (placed) {
@@ -52,6 +74,9 @@ function CheckoutPage() {
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           מספר אסמכתא <span className="font-semibold tabular-nums text-foreground">{placed.reference}</span>. זו חנות
           הדגמה: לא בוצע חיוב, לא נשלח מייל אישור ושום דבר לא יישלח.
+        </p>
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+          אפשר לבדוק את מצב ההזמנה בצ׳אט עם עוזר ARTA: מספר ההזמנה והטלפון שהזנתם.
         </p>
 
         <div className="mt-8 border border-border text-right">
