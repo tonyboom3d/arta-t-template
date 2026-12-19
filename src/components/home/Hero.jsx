@@ -33,12 +33,6 @@ const SLIDES = [
 
 const SLIDE_MS = 7000;
 
-const FACTS = [
-  { value: "+1,200", label: "מוצרים במלאי" },
-  { value: "₪299", label: "משלוח חינם מעל" },
-  { value: "30 יום", label: "החזרה ללא שאלות" },
-];
-
 const containerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
@@ -120,18 +114,6 @@ export function Hero() {
                 <Link to="/shop">לכל הקטלוג</Link>
               </Button>
             </motion.div>
-
-            <motion.dl
-              variants={itemVariants}
-              className="mt-10 hidden max-w-lg grid-cols-3 gap-6 border-t border-white/20 pt-5 sm:grid"
-            >
-              {FACTS.map((fact) => (
-                <div key={fact.label}>
-                  <dt className="font-display text-base font-bold tabular-nums text-white">{fact.value}</dt>
-                  <dd className="mt-1 text-[11px] text-white/60">{fact.label}</dd>
-                </div>
-              ))}
-            </motion.dl>
           </motion.div>
         </AnimatePresence>
       </div>
