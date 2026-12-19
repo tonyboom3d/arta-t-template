@@ -28,6 +28,19 @@ export function ChatPanel({ open, onClose }) {
     return window.localStorage.getItem(THREAD_KEY) || `arta-${crypto.randomUUID()}`;
   });
   const endRef = useRef(null);
+  const [mounted, setMounted] = useState(open);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setMounted(true);
+      const frame = requestAnimationFrame(() => setShown(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    setShown(false);
+    const timer = setTimeout(() => setMounted(false), 220);
+    return () => clearTimeout(timer);
+  }, [open]);
 
   useEffect(() => {
     try {
@@ -82,14 +95,15 @@ export function ChatPanel({ open, onClose }) {
     window.localStorage.removeItem(HISTORY_KEY);
   };
 
+  if (!mounted) return null;
+
   return (
     <div
-      className={
-        open
-          ? "fixed bottom-24 left-4 right-4 z-40 flex h-[min(620px,calc(100vh-9rem))] flex-col border border-border bg-background shadow-2xl sm:left-auto sm:right-5 sm:w-[400px]"
-          : "hidden"
-      }
+      className={`fixed bottom-24 left-4 right-4 z-40 flex h-[min(620px,calc(100vh-9rem))] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl transition-all duration-200 ease-out sm:left-auto sm:right-5 sm:w-[400px] ${
+        shown ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-3 scale-95 opacity-0"
+      }`}
       role="dialog"
+      aria-hidden={!open}
       aria-label="עוזר ARTA"
     >
       <header className="flex items-center justify-between gap-3 bg-foreground px-4 py-3 text-background">

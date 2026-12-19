@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MessageCircle, X } from "lucide-react";
+import { Paintbrush, X } from "lucide-react";
 import { ChatPanel } from "@/components/chat/ChatPanel";
 
 export function ChatWidget() {
@@ -14,10 +14,12 @@ export function ChatWidget() {
         aria-label={open ? "סגירת עוזר ARTA" : "פתיחת עוזר ARTA"}
         className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-foreground text-background shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground"
       >
-        {open ? <X className="h-5 w-5" strokeWidth={1.75} /> : <MessageCircle className="h-6 w-6" strokeWidth={1.6} />}
-        {!open && (
-          <span className="absolute -top-0.5 -left-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[9px] font-bold text-accent-foreground">
-            AI
+        {open ? (
+          <X className="h-5 w-5" strokeWidth={1.75} />
+        ) : (
+          <span className="flex items-end gap-0.5">
+            <span className="font-display text-xl font-extrabold leading-none tracking-tight">A</span>
+            <Paintbrush className="mb-[2px] h-4 w-4" strokeWidth={1.8} />
           </span>
         )}
       </button>
