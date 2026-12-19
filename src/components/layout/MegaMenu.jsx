@@ -12,7 +12,7 @@ export function MegaMenu({ group }) {
         <div className="flex flex-1 gap-8 px-7 py-6">
           {group.columns.map((column) => (
             <div key={column.title} className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="font-display text-[11px] font-bold tracking-[0.04em] text-foreground">
                 {column.title}
               </p>
               <ul className="mt-3 space-y-2">

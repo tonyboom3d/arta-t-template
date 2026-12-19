@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Search, X } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import { Image } from "@/components/ui/image";
-import { Switch } from "@/components/ui/switch";
+import { SearchAdvanced } from "@/components/layout/SearchAdvanced";
 import { useProducts } from "@/lib/useCatalog";
 import { imageFor } from "@/lib/images";
 import { money } from "@/lib/format";
+import { cn } from "@/lib/utils";
+
+const EMPTY_FILTERS = { brand: [], medium: [], level: [], min: undefined, max: undefined, inStock: false };
 
 export function SearchOverlay({ open, onOpenChange }) {
   const { products } = useProducts();
@@ -14,12 +17,16 @@ export function SearchOverlay({ open, onOpenChange }) {
   const inputRef = useRef(null);
   const [query, setQuery] = useState("");
   const [typed, setTyped] = useState("");
+  const [advanced, setAdvanced] = useState(false);
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
 
   const names = useMemo(() => products.slice(0, 14).map((product) => product.name), [products]);
 
   useEffect(() => {
     if (!open) {
       setQuery("");
+      setAdvanced(false);
+      setFilters(EMPTY_FILTERS);
       return;
     }
     const onKey = (event) => {
@@ -80,7 +87,18 @@ export function SearchOverlay({ open, onOpenChange }) {
   }, [products, query]);
 
   const goToResults = (term) => {
-    navigate({ to: "/shop", search: { q: term || undefined } });
+    navigate({
+      to: "/shop",
+      search: {
+        q: term || undefined,
+        brand: filters.brand.length ? filters.brand.join(",") : undefined,
+        medium: filters.medium.length ? filters.medium.join(",") : undefined,
+        level: filters.level.length ? filters.level.join(",") : undefined,
+        min: filters.min,
+        max: filters.max,
+        inStock: filters.inStock ? "1" : undefined,
+      },
+    });
     onOpenChange(false);
   };
 
@@ -98,12 +116,12 @@ export function SearchOverlay({ open, onOpenChange }) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-foreground/45 px-4 pt-[10vh] backdrop-blur-[2px] sm:pt-[14vh]"
+      className="fixed inset-0 z-[60] flex animate-in items-start justify-center overflow-y-auto bg-foreground/45 px-4 pt-[10vh] backdrop-blur-[2px] duration-200 fade-in-0 sm:pt-[14vh]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onOpenChange(false);
       }}
     >
-      <div className="w-full max-w-2xl bg-background shadow-2xl">
+      <div className="w-full max-w-2xl animate-in bg-background shadow-2xl duration-300 ease-out fade-in-0 zoom-in-95 slide-in-from-top-4">
         <form onSubmit={submit} className="flex items-center gap-3 border-b border-border px-5 py-4">
           <Search className="h-5 w-5 shrink-0 text-muted-foreground" strokeWidth={1.75} />
           <div className="relative min-w-0 flex-1">
@@ -181,17 +199,34 @@ export function SearchOverlay({ open, onOpenChange }) {
           </button>
         )}
 
-        <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-3">
-          <label htmlFor="advanced-search" className="text-[12px] font-medium text-foreground">
-            חיפוש מתקדם
-          </label>
-          <Switch
-            id="advanced-search"
-            checked={false}
-            onCheckedChange={(checked) => {
-              if (checked) goToResults(query.trim());
-            }}
-          />
+        <div className="border-t border-border px-5 py-3">
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => setAdvanced((value) => !value)}
+              aria-expanded={advanced}
+              className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-foreground transition-colors hover:text-accent"
+            >
+              חיפוש מתקדם
+              <ChevronDown
+                className={cn("h-3.5 w-3.5 transition-transform duration-200", advanced && "rotate-180")}
+                strokeWidth={2}
+              />
+            </button>
+            {advanced && (
+              <button
+                type="button"
+                onClick={() => setFilters(EMPTY_FILTERS)}
+                className="text-[11px] text-muted-foreground hover:text-accent"
+              >
+                ניקוי סינון
+              </button>
+            )}
+          </div>
+
+          {advanced && (
+            <SearchAdvanced filters={filters} onChange={setFilters} onApply={() => goToResults(query.trim())} />
+          )}
         </div>
       </div>
     </div>,

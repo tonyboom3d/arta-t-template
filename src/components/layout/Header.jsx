@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import {
@@ -23,6 +23,8 @@ const ROW_GROUPS = MEGA_GROUPS.filter((group) => group.label !== "מתנות" &&
 export function Header() {
   const { count, wishlist, openCart } = useStore();
   const [openGroup, setOpenGroup] = useState(null);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreTimer = useRef(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -33,6 +35,19 @@ export function Header() {
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => () => clearTimeout(moreTimer.current), []);
+
+  // פתיחת תפריט "עוד" במעבר עכבר, עם השהיה קצרה כדי לאפשר מעבר אל התוכן
+  const openMore = () => {
+    clearTimeout(moreTimer.current);
+    setMoreOpen(true);
+  };
+
+  const closeMore = () => {
+    clearTimeout(moreTimer.current);
+    moreTimer.current = setTimeout(() => setMoreOpen(false), 160);
+  };
 
   const openGroupData = MEGA_GROUPS.find((group) => group.label === openGroup);
 
@@ -99,26 +114,35 @@ export function Header() {
                 </div>
               ))}
 
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    className="flex shrink-0 items-center gap-1 whitespace-nowrap py-3 text-[14px] font-medium text-accent transition-colors hover:text-accent/80"
+              <div className="shrink-0" onMouseEnter={openMore} onMouseLeave={closeMore}>
+                <DropdownMenu open={moreOpen} onOpenChange={setMoreOpen} modal={false} dir="rtl">
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      className="flex shrink-0 items-center gap-1 whitespace-nowrap py-3 text-[14px] font-medium text-accent transition-colors hover:text-accent/80"
+                    >
+                      עוד
+                      <ChevronDown className="h-3 w-3" strokeWidth={2} />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent
+                    dir="rtl"
+                    align="start"
+                    sideOffset={6}
+                    className="w-52 text-right"
+                    onMouseEnter={openMore}
+                    onMouseLeave={closeMore}
                   >
-                    עוד
-                    <ChevronDown className="h-3 w-3" strokeWidth={2} />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-52">
-                  {NAV_LINKS.map((link) => (
-                    <DropdownMenuItem key={link.label} asChild>
-                      <Link to={link.to} hash={link.hash} search={link.search}>
-                        {link.label}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+                    {NAV_LINKS.map((link) => (
+                      <DropdownMenuItem key={link.label} asChild>
+                        <Link to={link.to} hash={link.hash} search={link.search}>
+                          {link.label}
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
             </div>
 
             {openGroupData && (
@@ -147,13 +171,14 @@ export function Header() {
               <Search className="h-5 w-5" strokeWidth={1.5} />
             </button>
 
-            <DropdownMenu>
+            <DropdownMenu dir="rtl">
               <DropdownMenuTrigger asChild>
                 <button type="button" aria-label="החשבון שלי" className="hidden h-9 w-9 place-items-center text-foreground hover:text-accent sm:grid">
                   <User className="h-5 w-5" strokeWidth={1.5} />
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuContent dir="rtl" align="end" className="w-56 text-right">
+
                 <DropdownMenuLabel className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                   הסטודיו שלכם
                 </DropdownMenuLabel>
