@@ -9,6 +9,7 @@ export function StoreProvider({ children }) {
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [lastAdded, setLastAdded] = useState(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -54,8 +55,19 @@ export function StoreProvider({ children }) {
         },
       ];
     });
-    setCartOpen(true);
+    setLastAdded({
+      key,
+      slug: product.slug,
+      name: product.name,
+      brand: product.brand,
+      image_key: product.image_key,
+      size: label,
+      price: unitPrice,
+      qty,
+    });
   }, []);
+
+  const dismissAdded = useCallback(() => setLastAdded(null), []);
 
   const setQty = useCallback((key, qty) => {
     setCart((prev) =>
@@ -91,8 +103,11 @@ export function StoreProvider({ children }) {
       wishlist,
       toggleWishlist,
       isWished: (slug) => wishlist.includes(slug),
+      lastAdded,
+      dismissAdded,
+      inCart: (slug) => cart.some((item) => item.slug === slug),
     };
-  }, [cart, wishlist, cartOpen, addItem, setQty, removeItem, clearCart, toggleWishlist]);
+  }, [cart, wishlist, cartOpen, addItem, setQty, removeItem, clearCart, toggleWishlist, lastAdded, dismissAdded]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

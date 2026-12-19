@@ -1,17 +1,21 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Heart, Plus } from "lucide-react";
+import { Check, Heart, Plus, Search } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { RatingStars } from "@/components/product/RatingStars";
+import { QuickViewDialog } from "@/components/product/QuickViewDialog";
 import { imageFor } from "@/lib/images";
 import { money } from "@/lib/format";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export function ProductCard({ product }) {
-  const { addItem, toggleWishlist, isWished } = useStore();
+  const { addItem, toggleWishlist, isWished, inCart } = useStore();
+  const [quickView, setQuickView] = useState(false);
   const image = imageFor(product.image_key);
   const onSale = product.compare_at_price && product.compare_at_price > product.price;
   const wished = isWished(product.slug);
+  const inCartNow = inCart(product.slug);
 
   return (
     <article className="group flex flex-col">
@@ -54,33 +58,59 @@ export function ProductCard({ product }) {
           <Heart className={cn("h-4 w-4", wished && "fill-accent text-accent")} strokeWidth={1.5} />
         </button>
 
-        <div className="absolute inset-x-2 bottom-2 opacity-100 transition-all duration-300 lg:translate-y-1 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
-          <button
-            type="button"
-            onClick={() => addItem(product, { size: product.sizes?.[0] || null })}
-            className="flex w-full items-center justify-center gap-1.5 bg-primary py-2.5 text-[11px] font-semibold text-primary-foreground transition-colors hover:bg-accent"
+        {inCartNow && (
+          <span
+            className="absolute bottom-3 right-3 grid h-7 w-7 place-items-center bg-accent text-accent-foreground"
+            title="בסל הקניות"
+            aria-label="המוצר בסל הקניות"
           >
-            <Plus className="h-3.5 w-3.5" strokeWidth={2.5} />
-            הוספה לסל
-          </button>
-        </div>
+            <Check className="h-4 w-4" strokeWidth={3} />
+          </span>
+        )}
+
+        <button
+          type="button"
+          onClick={() => setQuickView(true)}
+          aria-label={`תצוגה מהירה של ${product.name}`}
+          className="absolute bottom-3 left-3 grid h-9 w-9 place-items-center bg-background/90 text-foreground shadow-sm transition-all hover:text-accent lg:translate-y-1 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
+        >
+          <Search className="h-4 w-4" strokeWidth={1.75} />
+        </button>
       </div>
 
-      <div className="pt-3.5">
-        <p className="text-[10px] tracking-[0.1em] text-muted-foreground">{product.brand}</p>
-        <Link
-          to="/product/$slug"
-          params={{ slug: product.slug }}
-          className="mt-1 block text-sm font-medium leading-snug transition-colors hover:text-accent"
-        >
-          {product.name}
-        </Link>
-        <RatingStars rating={product.rating} count={product.review_count} className="mt-1.5" />
-        <div className="mt-2 flex items-baseline gap-2 tabular-nums">
-          <span className="text-sm font-semibold">{money(product.price)}</span>
-          {onSale && <span className="text-xs text-muted-foreground line-through">{money(product.compare_at_price)}</span>}
+      <div className="flex items-start justify-between gap-3 pt-3.5">
+        <div className="min-w-0">
+          <p className="text-[10px] tracking-[0.1em] text-muted-foreground">{product.brand}</p>
+          <Link
+            to="/product/$slug"
+            params={{ slug: product.slug }}
+            className="mt-1 block text-sm font-medium leading-snug transition-colors hover:text-accent"
+          >
+            {product.name}
+          </Link>
+          <RatingStars rating={product.rating} count={product.review_count} className="mt-1.5" />
+          <div className="mt-2 flex items-baseline gap-2 tabular-nums">
+            <span className="text-sm font-semibold">{money(product.price)}</span>
+            {onSale && <span className="text-xs text-muted-foreground line-through">{money(product.compare_at_price)}</span>}
+          </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => addItem(product, { size: product.sizes?.[0] || null })}
+          aria-label={inCartNow ? `הוספת ${product.name} לסל שוב` : `הוספת ${product.name} לסל`}
+          className={cn(
+            "mt-0.5 grid h-10 w-10 shrink-0 place-items-center border transition-colors",
+            inCartNow
+              ? "border-accent bg-accent text-accent-foreground hover:bg-accent/90"
+              : "border-border text-foreground hover:border-accent hover:text-accent"
+          )}
+        >
+          {inCartNow ? <Check className="h-4 w-4" strokeWidth={3} /> : <Plus className="h-4 w-4" strokeWidth={2.25} />}
+        </button>
       </div>
+
+      <QuickViewDialog product={product} open={quickView} onOpenChange={setQuickView} />
     </article>
   );
 }

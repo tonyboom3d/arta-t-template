@@ -1,3 +1,4 @@
+import { AddedToast } from "@/components/cart/AddedToast";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -17,6 +18,7 @@ export function SiteLayout({ children }) {
       </main>
       <Footer />
       <CartDrawer />
+      <AddedToast />
     </div>
   );
 }

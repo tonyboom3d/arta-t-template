@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Image } from "@/components/ui/image";
 import { imageFor } from "@/lib/images";
+import { publishHeroSlide } from "@/lib/heroSlide";
 import { cn } from "@/lib/utils";
 
 const SLIDES = [
@@ -31,6 +32,8 @@ const SLIDES = [
   },
 ];
 
+const SLIDE_MS = 7000;
+
 const FACTS = [
   { value: "+1,200", label: "מוצרים במלאי" },
   { value: "₪299", label: "משלוח חינם מעל" },
@@ -54,7 +57,12 @@ export function Hero() {
   const slide = SLIDES[index];
 
   useEffect(() => {
-    const timer = setTimeout(() => setIndex((value) => (value + 1) % SLIDES.length), 7000);
+    publishHeroSlide({ index, total: SLIDES.length, duration: SLIDE_MS, active: true });
+    return () => publishHeroSlide({ active: false });
+  }, [index]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIndex((value) => (value + 1) % SLIDES.length), SLIDE_MS);
     return () => clearTimeout(timer);
   }, [index]);
 

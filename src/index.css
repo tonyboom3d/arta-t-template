@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Heebo:wght@400;500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -31,7 +31,7 @@
     --chart-4: 240 30% 45%;
     --chart-5: 30 60% 50%;
     --font-heading: "Heebo", ui-sans-serif, system-ui, sans-serif;
-    --font-body: "Assistant", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Heebo", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Heebo", ui-sans-serif, system-ui, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --sidebar-background: 0 0% 98%;
@@ -115,4 +115,20 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+}
+
+@keyframes arta-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.arta-timer-fill {
+  transform-origin: right;
+  animation-name: arta-timer;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }
