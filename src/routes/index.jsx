@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/home/Hero";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
-import { FeaturedTabs } from "@/components/home/FeaturedTabs";
+import { ProductGalleries } from "@/components/home/ProductGalleries";
 import { TechniqueSection } from "@/components/home/TechniqueSection";
 import { BrandsStrip } from "@/components/home/BrandsStrip";
 import { JournalSection } from "@/components/home/JournalSection";
@@ -27,7 +27,7 @@ function HomePage() {
     <>
       <Hero />
       <CategoryGrid />
-      <FeaturedTabs />
+      <ProductGalleries />
       <TechniqueSection />
       <BrandsStrip />
       <JournalSection />
