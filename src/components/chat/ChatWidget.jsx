@@ -24,7 +24,7 @@ export function ChatWidget() {
           <Image
             src={LOGO_URL}
             alt="עוזר ARTA"
-            className="h-full w-full scale-[1.15] object-cover"
+            className="h-full w-full object-cover"
           />
         )}
       </button>
