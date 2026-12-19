@@ -2,7 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
+import { Image } from "@/components/ui/image";
+import { Switch } from "@/components/ui/switch";
 import { useProducts } from "@/lib/useCatalog";
+import { imageFor } from "@/lib/images";
 import { money } from "@/lib/format";
 
 export function SearchOverlay({ open, onOpenChange }) {
@@ -76,10 +79,12 @@ export function SearchOverlay({ open, onOpenChange }) {
     );
   }, [products, query]);
 
-  const showAll = () => {
-    navigate({ to: "/shop", search: { q: query.trim() } });
+  const goToResults = (term) => {
+    navigate({ to: "/shop", search: { q: term || undefined } });
     onOpenChange(false);
   };
+
+  const showAll = () => goToResults(query.trim());
 
   const submit = (event) => {
     event.preventDefault();
@@ -113,7 +118,7 @@ export function SearchOverlay({ open, onOpenChange }) {
             {!query && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 inset-y-0 flex items-center gap-0.5 overflow-hidden whitespace-nowrap text-base text-muted-foreground"
+                className="pointer-events-none absolute inset-x-0 inset-y-0 flex items-center gap-0.5 overflow-hidden whitespace-nowrap text-base text-muted-foreground/50"
               >
                 {typed}
                 <span className="inline-block h-4 w-px animate-pulse bg-muted-foreground" />
@@ -142,9 +147,18 @@ export function SearchOverlay({ open, onOpenChange }) {
                   to="/product/$slug"
                   params={{ slug: product.slug }}
                   onClick={() => onOpenChange(false)}
-                  className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-secondary"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-secondary"
                 >
-                  <span className="min-w-0">
+                  <span className="h-12 w-12 shrink-0 overflow-hidden bg-secondary">
+                    {imageFor(product.image_key) && (
+                      <Image
+                        src={imageFor(product.image_key)}
+                        alt={product.name}
+                        className="h-full w-full object-cover"
+                      />
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1">
                     <span className="block truncate text-[13px] font-medium">{product.name}</span>
                     <span className="block text-[11px] text-muted-foreground">
                       {product.brand} · {product.category_name}
@@ -166,6 +180,19 @@ export function SearchOverlay({ open, onOpenChange }) {
             הצג עוד ({matches.length} תוצאות)
           </button>
         )}
+
+        <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-3">
+          <label htmlFor="advanced-search" className="text-[12px] font-medium text-foreground">
+            חיפוש מתקדם
+          </label>
+          <Switch
+            id="advanced-search"
+            checked={false}
+            onCheckedChange={(checked) => {
+              if (checked) goToResults(query.trim());
+            }}
+          />
+        </div>
       </div>
     </div>,
     document.body

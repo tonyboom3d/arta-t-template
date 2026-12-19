@@ -4,6 +4,7 @@ import { SlidersHorizontal, X } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { FilterSidebar } from "@/components/shop/FilterSidebar";
 import { SortSelect } from "@/components/shop/SortSelect";
+import { SearchRefine } from "@/components/shop/SearchRefine";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { useProducts } from "@/lib/useCatalog";
 import { CATEGORIES, LEVEL_LABELS, MEDIUM_LABELS } from "@/data/catalog";
@@ -150,6 +151,13 @@ function ShopPage() {
             {search.q ? `תוצאות עבור ״${search.q}״` : categoryName || "כל המוצרים"}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">{visible.length} מוצרים בקטלוג ARTA.</p>
+          {search.q && (
+            <SearchRefine
+              key={search.q}
+              value={search.q}
+              onSubmit={(term) => update({ q: term || undefined })}
+            />
+          )}
         </div>
         <div className="flex items-center gap-2">
           <button
