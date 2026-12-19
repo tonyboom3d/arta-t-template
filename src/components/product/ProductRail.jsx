@@ -2,9 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { ProductCard } from "@/components/product/ProductCard";
+import { cn } from "@/lib/utils";
 
 // גלריית מוצרים אופקית בסגנון הקטגוריות: ארבע כרטיסיות מלאות וחשיפה של החמישית
-export function ProductRail({ title, subtitle, products, linkSearch = {} }) {
+export function ProductRail({
+  title,
+  subtitle,
+  products,
+  linkSearch = {},
+  spacing = "pt-12 pb-12 lg:pt-16 lg:pb-16",
+}) {
   const listRef = useRef(null);
   const [first, setFirst] = useState(0);
   const [edges, setEdges] = useState({ start: true, end: false });
@@ -40,7 +47,7 @@ export function ProductRail({ title, subtitle, products, linkSearch = {} }) {
   if (!products.length) return null;
 
   return (
-    <section className="mx-auto w-full max-w-[1600px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+    <section className={cn("mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12", spacing)}>
       <div>
         <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h2>
         {subtitle && <p className="mt-2 max-w-lg text-sm text-muted-foreground">{subtitle}</p>}

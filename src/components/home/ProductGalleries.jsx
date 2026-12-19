@@ -21,12 +21,14 @@ export function ProductGalleries() {
         title="מוצרים חדשים"
         subtitle="הפריטים שנכנסו לסטודיו לאחרונה, אחרי שנבדקו ביד."
         products={newArrivals}
+        spacing="pt-12 pb-6 lg:pt-16 lg:pb-8"
       />
       <ProductRail
         title="מבצעים"
         subtitle="מלאי עודף ומהדורות מוגבלות, במחיר מוזל עד גמר המלאי."
         products={offers}
         linkSearch={{ offers: "1" }}
+        spacing="pt-6 pb-12 lg:pt-8 lg:pb-16"
       />
     </>
   );
