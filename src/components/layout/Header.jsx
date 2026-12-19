@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
+import { ChevronDown, Heart, LayoutGrid, Menu, Search, ShoppingBag, User } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,6 +17,9 @@ import { MEGA_GROUPS, NAV_LINKS } from "@/data/nav";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
+// קבוצות התפריט הראשי — "מתנות" ו"מותגים" עברו לתפריט המשני
+const ROW_GROUPS = MEGA_GROUPS.filter((group) => group.label !== "מתנות" && group.label !== "מותגים");
+
 export function Header() {
   const { count, wishlist, openCart } = useStore();
   const [openGroup, setOpenGroup] = useState(null);
@@ -30,10 +33,6 @@ export function Header() {
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    if (compact) setOpenGroup(null);
-  }, [compact]);
 
   const openGroupData = MEGA_GROUPS.find((group) => group.label === openGroup);
 
@@ -51,15 +50,15 @@ export function Header() {
       <div className="border-b border-border">
         <div
           className={cn(
-            "mx-auto flex w-full max-w-[1600px] items-center gap-3 px-5 transition-all duration-300 sm:px-8 lg:gap-8 lg:px-12",
-            compact ? "h-12 lg:h-12" : "h-14 lg:h-[58px]"
+            "mx-auto flex w-full max-w-[1600px] items-center gap-3 px-5 transition-all duration-300 sm:px-8 lg:gap-5 lg:px-10",
+            compact ? "h-12" : "h-14 lg:h-[62px]"
           )}
         >
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="פתיחת תפריט"
-            className="grid h-9 w-9 place-items-center text-foreground lg:hidden"
+            className="grid h-9 w-9 shrink-0 place-items-center text-foreground lg:hidden"
           >
             <Menu className="h-5 w-5" strokeWidth={1.5} />
           </button>
@@ -76,11 +75,65 @@ export function Header() {
             <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
           </Link>
 
-          <div className="mx-auto hidden w-full max-w-xl md:block">
+          <nav
+            aria-label="קטגוריות"
+            onMouseLeave={() => setOpenGroup(null)}
+            className="relative hidden min-w-0 flex-1 lg:block"
+          >
+            <div className="no-scrollbar flex items-center gap-4 overflow-x-auto">
+              {ROW_GROUPS.map((group) => (
+                <div key={group.label} className="shrink-0" onMouseEnter={() => setOpenGroup(group.label)}>
+                  <Link
+                    to="/shop"
+                    search={group.search}
+                    onFocus={() => setOpenGroup(group.label)}
+                    aria-expanded={openGroup === group.label}
+                    className={cn(
+                      "flex items-center gap-1 whitespace-nowrap py-3 text-[12px] font-medium transition-colors",
+                      openGroup === group.label ? "text-accent" : "text-foreground hover:text-accent"
+                    )}
+                  >
+                    {group.label}
+                    <ChevronDown className="h-3 w-3" strokeWidth={2} />
+                  </Link>
+                </div>
+              ))}
+
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    className="flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-border px-2.5 py-1.5 text-[12px] font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    עוד
+                    <ChevronDown className="h-3 w-3" strokeWidth={2} />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-52">
+                  {NAV_LINKS.map((link) => (
+                    <DropdownMenuItem key={link.label} asChild>
+                      <Link to={link.to} hash={link.hash} search={link.search}>
+                        {link.label}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+
+            {openGroupData && (
+              <div className="absolute right-0 top-full z-50">
+                <MegaMenu group={openGroupData} />
+              </div>
+            )}
+          </nav>
+
+          <div className="hidden w-44 shrink-0 md:block lg:w-52">
             <SearchBar />
           </div>
 
-          <div className="ms-auto flex items-center gap-1 sm:gap-2">
+          <div className="ms-auto flex shrink-0 items-center gap-1 sm:gap-2">
             <button
               type="button"
               onClick={() => setMobileSearch((value) => !value)}
@@ -150,60 +203,6 @@ export function Header() {
             <SearchBar autoFocus />
           </div>
         )}
-      </div>
-
-      <div
-        className={cn(
-          "hidden border-b border-border transition-all duration-300 ease-out lg:block",
-          compact ? "max-h-0 overflow-hidden opacity-0" : "max-h-14 overflow-visible opacity-100"
-        )}
-      >
-        <nav
-          aria-label="קטגוריות"
-          onMouseLeave={() => setOpenGroup(null)}
-          className="relative mx-auto w-full max-w-[1600px] px-12"
-        >
-          <div className="no-scrollbar flex items-center gap-5 overflow-x-auto">
-          {MEGA_GROUPS.map((group) => (
-            <div key={group.label} className="shrink-0" onMouseEnter={() => setOpenGroup(group.label)}>
-              <Link
-                to="/shop"
-                search={group.search}
-                onFocus={() => setOpenGroup(group.label)}
-                aria-expanded={openGroup === group.label}
-                className={cn(
-                  "flex items-center gap-1 whitespace-nowrap py-3 text-[12.5px] font-medium transition-colors",
-                  openGroup === group.label ? "text-accent" : "text-foreground hover:text-accent"
-                )}
-              >
-                {group.label}
-                <ChevronDown className="h-3 w-3" strokeWidth={2} />
-              </Link>
-            </div>
-          ))}
-
-          <span className="h-4 w-px shrink-0 bg-border" aria-hidden="true" />
-
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              to={link.to}
-              hash={link.hash}
-              search={link.search}
-              onMouseEnter={() => setOpenGroup(null)}
-              className="shrink-0 whitespace-nowrap py-3 text-[12.5px] font-medium text-foreground transition-colors hover:text-accent"
-            >
-              {link.label}
-            </Link>
-          ))}
-          </div>
-
-          {openGroupData && (
-            <div className="absolute right-12 top-full z-50">
-              <MegaMenu group={openGroupData} />
-            </div>
-          )}
-        </nav>
       </div>
 
       <MobileNav open={mobileOpen} onOpenChange={setMobileOpen} />
