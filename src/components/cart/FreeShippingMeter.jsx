@@ -9,11 +9,10 @@ export function FreeShippingMeter({ subtotal, className = "" }) {
       <p className="text-xs text-muted-foreground">
         {remaining > 0 ? (
           <>
-            Spend <span className="font-semibold text-foreground tabular-nums">{money(remaining)}</span> more for complimentary
-            professional shipping.
+            עוד <span className="font-semibold tabular-nums text-foreground">{money(remaining)}</span> למשלוח חינם.
           </>
         ) : (
-          <span className="font-semibold text-foreground">Complimentary professional shipping unlocked.</span>
+          <span className="font-semibold text-foreground">הגעתם למשלוח חינם.</span>
         )}
       </p>
       <div className="mt-2 h-1 w-full overflow-hidden bg-border" role="presentation">

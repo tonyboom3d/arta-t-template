@@ -20,7 +20,7 @@ export function Newsletter() {
       setEmail("");
     } catch {
       setStatus("error");
-      setError("We could not save that address. Please try again.");
+      setError("לא הצלחנו לשמור את הכתובת. נסו שוב.");
     }
   };
 
@@ -29,13 +29,12 @@ export function Newsletter() {
       <div className="mx-auto w-full max-w-[1600px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-muted-foreground">The ARTA letter</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">המכתב של ARTA</p>
             <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Tips, new launches, and exclusive artist offers.
+              טיפים, השקות ומבצעים לאמנים.
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-              One considered email a month: a technique note, a new arrival worth knowing about, and a quiet offer for
-              subscribers. No filler.
+              מייל אחד בחודש: הערת טכניקה, מוצר חדש ששווה להכיר, והטבה שקטה למנויים. בלי רעש.
             </p>
           </div>
 
@@ -43,7 +42,7 @@ export function Newsletter() {
             {status === "done" ? (
               <div className="flex items-center gap-2.5 border border-border bg-background px-4 py-4">
                 <Check className="h-4 w-4 text-accent" strokeWidth={2.5} />
-                <p className="text-sm">You are on the list. Watch your inbox for the next letter.</p>
+                <p className="text-sm">נרשמתם. המכתב הבא כבר בדרך.</p>
               </div>
             ) : (
               <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row">
@@ -52,8 +51,8 @@ export function Newsletter() {
                   required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  placeholder="your@studio.com"
-                  aria-label="Email address"
+                  placeholder="name@studio.co.il"
+                  aria-label="כתובת אימייל"
                   className="h-11 rounded-none border-border bg-background"
                 />
                 <Button
@@ -61,12 +60,12 @@ export function Newsletter() {
                   disabled={status === "sending"}
                   className="h-11 shrink-0 bg-accent px-6 text-accent-foreground hover:bg-accent/90"
                 >
-                  {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} /> : "Subscribe"}
+                  {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} /> : "הרשמה"}
                 </Button>
               </form>
             )}
             {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
-            <p className="mt-3 text-[11px] text-muted-foreground">Unsubscribe in one click. We never share your address.</p>
+            <p className="mt-3 text-[11px] text-muted-foreground">ביטול בלחיצה אחת. אנחנו לא מעבירים את הכתובת לאף אחד.</p>
           </div>
         </div>
       </div>

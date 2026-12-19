@@ -1,10 +1,10 @@
 import { Check } from "lucide-react";
-import { BRAND_OPTIONS, LEVELS, MEDIUMS, PRICE_BANDS } from "@/data/catalog";
+import { BRAND_OPTIONS, LEVELS, LEVEL_LABELS, MEDIUMS, MEDIUM_LABELS, PRICE_BANDS } from "@/data/catalog";
 
 function Group({ title, children }) {
   return (
     <div className="border-b border-border py-5 first:pt-0 last:border-b-0">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{title}</p>
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{title}</p>
       <div className="mt-3 space-y-2.5">{children}</div>
     </div>
   );
@@ -34,31 +34,41 @@ export function FilterSidebar({ search, toggleValue, update, onClear }) {
   return (
     <div>
       <div className="flex items-center justify-between border-b border-border pb-3">
-        <p className="font-display text-sm font-bold">Filters</p>
-        <button type="button" onClick={onClear} className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground hover:text-accent">
-          Clear all
+        <p className="font-display text-sm font-bold">סינון</p>
+        <button type="button" onClick={onClear} className="text-[11px] text-muted-foreground hover:text-accent">
+          ניקוי הכל
         </button>
       </div>
 
-      <Group title="Brand">
+      <Group title="מותג">
         {BRAND_OPTIONS.map((brand) => (
           <Option key={brand} label={brand} checked={isOn("brand", brand)} onChange={() => toggleValue("brand", brand)} />
         ))}
       </Group>
 
-      <Group title="Medium">
+      <Group title="מדיום">
         {MEDIUMS.map((medium) => (
-          <Option key={medium} label={medium} checked={isOn("medium", medium)} onChange={() => toggleValue("medium", medium)} />
+          <Option
+            key={medium}
+            label={MEDIUM_LABELS[medium] || medium}
+            checked={isOn("medium", medium)}
+            onChange={() => toggleValue("medium", medium)}
+          />
         ))}
       </Group>
 
-      <Group title="Artist level">
+      <Group title="רמת אמן">
         {LEVELS.map((level) => (
-          <Option key={level} label={level} checked={isOn("level", level)} onChange={() => toggleValue("level", level)} />
+          <Option
+            key={level}
+            label={LEVEL_LABELS[level] || level}
+            checked={isOn("level", level)}
+            onChange={() => toggleValue("level", level)}
+          />
         ))}
       </Group>
 
-      <Group title="Price">
+      <Group title="מחיר">
         {PRICE_BANDS.map((band) => (
           <Option
             key={band.label}
@@ -75,9 +85,9 @@ export function FilterSidebar({ search, toggleValue, update, onClear }) {
         ))}
       </Group>
 
-      <Group title="Availability">
+      <Group title="זמינות">
         <Option
-          label="In stock only"
+          label="במלאי בלבד"
           checked={search.inStock === "1"}
           onChange={() => update({ inStock: search.inStock === "1" ? undefined : "1" })}
         />

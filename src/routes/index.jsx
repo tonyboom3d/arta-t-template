@@ -11,11 +11,11 @@ import { Newsletter } from "@/components/home/Newsletter";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ARTA — Fine Art Supplies for Working Artists" },
+      { title: "ARTA — ציוד אמנות מקצועי לאמנים" },
       {
         name: "description",
         content:
-          "Professional oil, acrylic and watercolour paints, 300gsm paper, sable brushes and studio supplies, chosen and tested by practising artists.",
+          "צבעי שמן, אקריליק וצבעי מים, ניירות 300 גר', מכחולים מקולינסקי וציוד סטודיו — נבחרו ונבדקו על ידי אמנים עובדים.",
       },
     ],
   }),

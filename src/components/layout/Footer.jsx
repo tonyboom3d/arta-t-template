@@ -1,61 +1,68 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Youtube } from "lucide-react";
+import { ArrowLeft, Instagram, Mail, Phone } from "lucide-react";
 import { JOURNAL } from "@/data/catalog";
 import { useStore } from "@/lib/store";
 
 const SHOP_LINKS = [
-  { label: "All supplies", search: {} },
-  { label: "Oil paints", search: { category: "oil-paint" } },
-  { label: "Watercolours", search: { category: "watercolours" } },
-  { label: "Brushes", search: { category: "brushes" } },
-  { label: "Paper & blocks", search: { category: "paper-surfaces" } },
-  { label: "Special offers", search: { offers: "1" } },
+  { label: "צבעים לאומנות", search: { type: "paint" } },
+  { label: "רישום", search: { category: "drawing-markers" } },
+  { label: "ניירות ובלוקים", search: { category: "paper-surfaces" } },
+  { label: "קנווסים", search: { type: "canvas" } },
+  { label: "מכחולים", search: { type: "brush" } },
+  { label: "מתנות וסטים", search: { q: "סט" } },
 ];
 
-const SERVICE_LINKS = [
-  { label: "Shipping & delivery", hash: "shipping" },
-  { label: "Returns & exchanges", hash: "returns" },
-  { label: "Product care", hash: "care" },
-  { label: "Privacy", hash: "privacy" },
-  { label: "Terms", hash: "terms" },
-  { label: "Contact", hash: "contact" },
+const HELP_LINKS = [
+  { label: "משלוחים והחזרות", to: "/policies" },
+  { label: "תנאי שימוש", to: "/policies" },
+  { label: "פרטיות", to: "/policies" },
+  { label: "צור קשר", to: "/policies" },
 ];
 
 export function Footer() {
-  const { openCart } = useStore();
+  const { wishlist } = useStore();
 
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="mt-auto border-t border-border bg-primary text-primary-foreground">
       <div className="mx-auto w-full max-w-[1600px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <div className="flex items-start gap-1">
-              <span className="font-display text-xl font-extrabold leading-none tracking-[0.26em]">ARTA</span>
+            <Link to="/" className="inline-flex items-start gap-1">
+              <span className="font-display text-xl font-extrabold tracking-[0.2em]">ARTA</span>
               <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            </div>
+            </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-primary-foreground/70">
-              A supply house for painters, illustrators and makers. Single pigments, honest ratings, and advice from people
-              who still get paint under their nails.
+              ציוד אמנות מקצועי לאמנים, סטודנטים ומאיירים. אנחנו בוחרים כל מוצר לפי איך שהוא מתנהג בעבודה עצמה,
+              לא לפי איך שהוא נראה בקטלוג.
             </p>
-            <div className="mt-6 flex items-center gap-3">
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="ARTA on Instagram" className="grid h-9 w-9 place-items-center border border-primary-foreground/20 transition-colors hover:border-accent hover:text-accent">
-                <Instagram className="h-4 w-4" strokeWidth={1.5} />
-              </a>
-              <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="ARTA on YouTube" className="grid h-9 w-9 place-items-center border border-primary-foreground/20 transition-colors hover:border-accent hover:text-accent">
-                <Youtube className="h-4 w-4" strokeWidth={1.5} />
-              </a>
-              <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="ARTA on Facebook" className="grid h-9 w-9 place-items-center border border-primary-foreground/20 transition-colors hover:border-accent hover:text-accent">
-                <Facebook className="h-4 w-4" strokeWidth={1.5} />
-              </a>
+            <div className="mt-5 space-y-2 text-sm text-primary-foreground/70">
+              <p className="flex items-center gap-2">
+                <Phone className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <a href="tel:+97230000000" className="hover:text-primary-foreground">03-000-0000</a>
+              </p>
+              <p className="flex items-center gap-2">
+                <Mail className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <a href="mailto:studio@arta.example" className="hover:text-primary-foreground">studio@arta.example</a>
+              </p>
+              <p className="flex items-center gap-2">
+                <Instagram className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-primary-foreground">
+                  ARTA.studio
+                </a>
+              </p>
             </div>
           </div>
 
-          <div className="lg:col-span-2">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-foreground/50">Shop</p>
+          <div className="lg:col-span-3">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-foreground/50">חנות</p>
             <ul className="mt-4 space-y-2.5">
               {SHOP_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link to="/shop" search={link.search} className="text-sm text-primary-foreground/80 transition-colors hover:text-accent">
+                  <Link
+                    to="/shop"
+                    search={link.search}
+                    className="text-sm text-primary-foreground/80 transition-colors hover:text-primary-foreground"
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -64,70 +71,48 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-foreground/50">Customer service</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-foreground/50">שירות</p>
             <ul className="mt-4 space-y-2.5">
-              {SERVICE_LINKS.map((link) => (
+              {HELP_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link to="/policies" hash={link.hash} className="text-sm text-primary-foreground/80 transition-colors hover:text-accent">
+                  <Link
+                    to={link.to}
+                    className="text-sm text-primary-foreground/80 transition-colors hover:text-primary-foreground"
+                  >
                     {link.label}
                   </Link>
                 </li>
               ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-foreground/50">Artist guides</p>
-            <ul className="mt-4 space-y-2.5">
               <li>
-                <Link to="/journal" className="text-sm text-primary-foreground/80 transition-colors hover:text-accent">
-                  The ARTA Journal
+                <Link to="/wishlist" className="text-sm text-primary-foreground/80 hover:text-primary-foreground">
+                  מועדפים ({wishlist.length})
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-foreground/50">מגזין</p>
+            <ul className="mt-4 space-y-3">
               {JOURNAL.map((post) => (
                 <li key={post.slug}>
                   <Link
                     to="/journal/$slug"
                     params={{ slug: post.slug }}
-                    className="text-sm leading-snug text-primary-foreground/80 transition-colors hover:text-accent"
+                    className="group block text-sm text-primary-foreground/80 hover:text-primary-foreground"
                   >
                     {post.title}
+                    <ArrowLeft className="ms-1 inline h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" strokeWidth={2} />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-
-          <div className="lg:col-span-2">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-foreground/50">Your studio</p>
-            <ul className="mt-4 space-y-2.5">
-              <li>
-                <Link to="/wishlist" className="text-sm text-primary-foreground/80 transition-colors hover:text-accent">
-                  Saved items
-                </Link>
-              </li>
-              <li>
-                <button type="button" onClick={openCart} className="text-sm text-primary-foreground/80 transition-colors hover:text-accent">
-                  Shopping bag
-                </button>
-              </li>
-              <li>
-                <Link to="/" hash="newsletter" className="text-sm text-primary-foreground/80 transition-colors hover:text-accent">
-                  Newsletter
-                </Link>
-              </li>
-              <li>
-                <Link to="/" hash="brands" className="text-sm text-primary-foreground/80 transition-colors hover:text-accent">
-                  Our brands
-                </Link>
-              </li>
-            </ul>
-          </div>
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-primary-foreground/15 pt-6 text-[11px] text-primary-foreground/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 ARTA Fine Art Supplies. All rights reserved.</p>
-          <p>Demo storefront — no payments are processed and no orders are shipped.</p>
+          <p>© 2026 ARTA — ציוד אמנות. כל הזכויות שמורות.</p>
+          <p>חנות הדגמה: לא מתבצעים תשלומים ולא נשלחות הזמנות.</p>
         </div>
       </div>
     </footer>

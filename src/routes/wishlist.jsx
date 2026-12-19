@@ -8,7 +8,10 @@ import { useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/wishlist")({
   head: () => ({
-    meta: [{ title: "Saved items — ARTA" }, { name: "description", content: "The supplies you have saved for your next studio order." }],
+    meta: [
+      { title: "מוצרים שמורים — ARTA" },
+      { name: "description", content: "המוצרים ששמרתם להזמנה הבאה." },
+    ],
   }),
   component: WishlistPage,
 });
@@ -23,24 +26,24 @@ function WishlistPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-[1600px] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-muted-foreground">Your studio</p>
-      <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Saved items</h1>
+    <div className="mx-auto w-full max-w-[1600px] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+      <p className="text-[10px] font-semibold tracking-[0.12em] text-muted-foreground">הסטודיו שלכם</p>
+      <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">מוצרים שמורים</h1>
       <p className="mt-3 text-sm text-muted-foreground">
         {saved.length > 0
-          ? `${saved.length} ${saved.length === 1 ? "product" : "products"} waiting for your next order.`
-          : "Nothing saved yet. Tap the heart on any product to keep it here."}
+          ? `${saved.length} מוצרים שמחכים להזמנה הבאה.`
+          : "עוד לא שמרתם כלום. לחיצה על הלב בכל מוצר תשמור אותו כאן."}
       </p>
 
       <div className="mt-10">
         {saved.length > 0 ? (
           <ProductGrid products={saved} />
         ) : (
-          <div className="border border-dashed border-border px-6 py-20 text-center">
+          <div className="border border-dashed border-border px-6 py-16 text-center">
             <Heart className="mx-auto h-7 w-7 text-border" strokeWidth={1.25} />
-            <p className="mt-4 font-display text-sm font-semibold">Your wishlist is empty</p>
+            <p className="mt-4 font-display text-sm font-semibold">המועדפים ריקים</p>
             <Button asChild className="mt-5 bg-accent text-accent-foreground hover:bg-accent/90">
-              <Link to="/shop">Browse the catalog</Link>
+              <Link to="/shop">לקטלוג</Link>
             </Button>
           </div>
         )}

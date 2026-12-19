@@ -11,29 +11,31 @@ export function SearchBar({ autoFocus = false }) {
   const [focused, setFocused] = useState(false);
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (q.length < 2) return [];
+    const term = query.trim().toLowerCase();
+    if (term.length < 2) return [];
     return products
       .filter((product) =>
-        [product.name, product.brand, product.medium, ...(product.swatches || []).map((s) => s.name)]
+        [product.name, product.brand, product.category_name, product.medium_label, ...(product.techniques || [])]
           .join(" ")
           .toLowerCase()
-          .includes(q)
+          .includes(term)
       )
-      .slice(0, 6);
-  }, [query, products]);
+      .slice(0, 5);
+  }, [products, query]);
 
   const submit = (event) => {
     event.preventDefault();
-    if (!query.trim()) return;
-    setFocused(false);
     navigate({ to: "/shop", search: { q: query.trim() } });
+    setFocused(false);
   };
 
   return (
-    <form onSubmit={submit} className="relative w-full" role="search">
-      <div className="flex items-center gap-2 border border-border bg-secondary/60 px-3 py-2 transition-colors focus-within:border-primary focus-within:bg-background">
-        <Search className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.75} aria-hidden="true" />
+    <div className="relative">
+      <form onSubmit={submit}>
+        <Search
+          className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+          strokeWidth={1.75}
+        />
         <input
           type="search"
           value={query}
@@ -41,40 +43,41 @@ export function SearchBar({ autoFocus = false }) {
           onChange={(event) => setQuery(event.target.value)}
           onFocus={() => setFocused(true)}
           onBlur={() => window.setTimeout(() => setFocused(false), 150)}
-          placeholder="Search by product, brand, pigment or technique"
-          aria-label="Search the store"
-          className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+          placeholder="חיפוש צבע, מותג או נייר"
+          aria-label="חיפוש בקטלוג"
+          className="h-10 w-full border border-border bg-secondary/60 pr-9 pl-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:bg-background"
         />
-      </div>
+      </form>
 
       {focused && results.length > 0 && (
-        <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 border border-border bg-background shadow-sm">
-          <ul className="divide-y divide-border">
+        <div className="absolute inset-x-0 top-full z-50 mt-1 border border-border bg-background shadow-lg">
+          <ul>
             {results.map((product) => (
-              <li key={product.slug}>
+              <li key={product.slug} className="border-b border-border last:border-b-0">
                 <Link
                   to="/product/$slug"
                   params={{ slug: product.slug }}
-                  onClick={() => setFocused(false)}
-                  className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-secondary"
+                  onClick={() => setQuery("")}
+                  className="flex items-center justify-between gap-3 px-3 py-2.5 hover:bg-secondary"
                 >
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-medium">{product.name}</span>
-                    <span className="block text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{product.brand}</span>
+                    <span className="block truncate text-[13px] font-medium">{product.name}</span>
+                    <span className="block text-[11px] text-muted-foreground">{product.brand}</span>
                   </span>
-                  <span className="shrink-0 text-sm tabular-nums">{money(product.price)}</span>
+                  <span className="shrink-0 text-[12px] tabular-nums">{money(product.price)}</span>
                 </Link>
               </li>
             ))}
           </ul>
           <button
-            type="submit"
-            className="w-full border-t border-border px-4 py-2.5 text-left text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground hover:text-accent"
+            type="button"
+            onMouseDown={submit}
+            className="w-full border-t border-border px-3 py-2 text-right text-[11px] text-muted-foreground hover:text-accent"
           >
-            See all results for “{query.trim()}”
+            כל התוצאות עבור "{query}"
           </button>
         </div>
       )}
-    </form>
+    </div>
   );
 }
