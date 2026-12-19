@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Image } from "@/components/ui/image";
 import { imageFor } from "@/lib/images";
-import { publishHeroSlide } from "@/lib/heroSlide";
 import { cn } from "@/lib/utils";
 
 const SLIDES = [
@@ -55,11 +54,6 @@ const itemVariants = {
 export function Hero() {
   const [index, setIndex] = useState(0);
   const slide = SLIDES[index];
-
-  useEffect(() => {
-    publishHeroSlide({ index, total: SLIDES.length, duration: SLIDE_MS, active: true });
-    return () => publishHeroSlide({ active: false });
-  }, [index]);
 
   useEffect(() => {
     const timer = setTimeout(() => setIndex((value) => (value + 1) % SLIDES.length), SLIDE_MS);
@@ -152,10 +146,22 @@ export function Hero() {
               aria-label={`שקופית ${slideIndex + 1}`}
               aria-current={slideIndex === index}
               className={cn(
-                "h-[3px] transition-all duration-300",
-                slideIndex === index ? "w-10 bg-accent" : "w-5 bg-white/40 hover:bg-white/70"
+                "relative h-[3px] overflow-hidden transition-all duration-300",
+                slideIndex === index
+                  ? "w-10 bg-white/30"
+                  : slideIndex < index
+                    ? "w-5 bg-white/70 hover:bg-white"
+                    : "w-5 bg-white/40 hover:bg-white/70"
               )}
-            />
+            >
+              {slideIndex === index && (
+                <span
+                  key={`fill-${index}`}
+                  className="arta-timer-fill absolute inset-y-0 right-0 block w-full bg-accent"
+                  style={{ animationDuration: `${SLIDE_MS}ms` }}
+                />
+              )}
+            </button>
           ))}
         </div>
 
