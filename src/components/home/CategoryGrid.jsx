@@ -43,7 +43,7 @@ export function CategoryGrid() {
   const countFor = (slug) => products.filter((product) => product.category === slug).length;
 
   const arrowClass =
-    "grid h-9 w-9 place-items-center border border-border text-foreground transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:border-border disabled:text-border disabled:hover:border-border disabled:hover:text-border";
+    "grid h-9 w-9 place-items-center bg-accent text-accent-foreground transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:bg-border disabled:text-muted-foreground";
 
   return (
     <section className="mx-auto w-full max-w-[1600px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">

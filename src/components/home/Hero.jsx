@@ -118,52 +118,54 @@ export function Hero() {
         </AnimatePresence>
       </div>
 
-      <div className="absolute inset-x-0 bottom-6 flex items-center justify-between px-5 sm:px-8 lg:px-12">
-        <div className="flex items-center gap-2">
-          {SLIDES.map((item, slideIndex) => (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => setIndex(slideIndex)}
-              aria-label={`שקופית ${slideIndex + 1}`}
-              aria-current={slideIndex === index}
-              className={cn(
-                "relative h-[3px] overflow-hidden transition-all duration-300",
-                slideIndex === index
-                  ? "w-10 bg-white/30"
-                  : slideIndex < index
-                    ? "w-5 bg-white/70 hover:bg-white"
-                    : "w-5 bg-white/40 hover:bg-white/70"
-              )}
-            >
-              {slideIndex === index && (
-                <span
-                  key={`fill-${index}`}
-                  className="arta-timer-fill absolute inset-y-0 right-0 block w-full bg-accent"
-                  style={{ animationDuration: `${SLIDE_MS}ms` }}
-                />
-              )}
-            </button>
-          ))}
-        </div>
+      <div className="absolute inset-x-0 bottom-6">
+        <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:px-12">
+          <div className="flex items-center gap-2">
+            {SLIDES.map((item, slideIndex) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setIndex(slideIndex)}
+                aria-label={`שקופית ${slideIndex + 1}`}
+                aria-current={slideIndex === index}
+                className={cn(
+                  "relative h-[3px] overflow-hidden transition-all duration-300",
+                  slideIndex === index
+                    ? "w-10 bg-white/30"
+                    : slideIndex < index
+                      ? "w-5 bg-white/70 hover:bg-white"
+                      : "w-5 bg-white/40 hover:bg-white/70"
+                )}
+              >
+                {slideIndex === index && (
+                  <span
+                    key={`fill-${index}`}
+                    className="arta-timer-fill absolute inset-y-0 right-0 block w-full bg-accent"
+                    style={{ animationDuration: `${SLIDE_MS}ms` }}
+                  />
+                )}
+              </button>
+            ))}
+          </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => go(-1)}
-            aria-label="שקופית קודמת"
-            className="grid h-10 w-10 place-items-center border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-primary"
-          >
-            <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-          <button
-            type="button"
-            onClick={() => go(1)}
-            aria-label="שקופית הבאה"
-            className="grid h-10 w-10 place-items-center border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-primary"
-          >
-            <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="שקופית קודמת"
+              className="grid h-10 w-10 place-items-center bg-accent text-accent-foreground transition-colors hover:bg-accent/90"
+            >
+              <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="שקופית הבאה"
+              className="grid h-10 w-10 place-items-center bg-accent text-accent-foreground transition-colors hover:bg-accent/90"
+            >
+              <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+          </div>
         </div>
       </div>
     </section>
