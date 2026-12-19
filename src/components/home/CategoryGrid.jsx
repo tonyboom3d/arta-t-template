@@ -56,7 +56,7 @@ export function CategoryGrid() {
 
       <div className="mt-3 flex items-center justify-between gap-4">
         <Link
-          to="/shop"
+          to="/categories"
           className="group inline-flex items-center gap-1.5 text-[11px] font-semibold text-foreground hover:text-accent"
         >
           לכל הקטגוריות

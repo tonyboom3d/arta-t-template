@@ -8,6 +8,8 @@ export const IMAGES = {
   "category-paper": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/ac2a127c9591b2e6ef013bc2f575f481_generated_f41df09a.png",
   "category-brushes": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/3da751c472d5164cd380b957d7b0a74e_generated_e8086c5a.jpg",
   "category-drawing": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/47aaf1631321b415a3ca2d9ce59851b0_generated_6724ecd2.png",
+  "category-gouache": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/0dff1dae6e96948e27fe5ce5925658a3_generated_image.png",
+  "category-pastels": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/d2679fb7dd9caa6b2e788400fa6efa4c_generated_image.png",
 
   "journal-paper": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/92cc85708e02bdfd0f175907e7daa882_generated_12084235.png",
   "journal-canvas": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/9c848d1396ca2d317ee7ff1761d440b3_generated_7e9b0649.png",
