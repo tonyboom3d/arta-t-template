@@ -30,7 +30,11 @@ export function Header() {
   const [compact, setCompact] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 40);
+    // ספים נפרדים כדי למנוע הבהוב של פס ההכרזות סביב נקודת המעבר
+    const onScroll = () => {
+      const y = window.scrollY;
+      setCompact((wasCompact) => (wasCompact ? y > 24 : y > 96));
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
@@ -119,7 +123,7 @@ export function Header() {
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
-                      className="flex shrink-0 items-center gap-1 whitespace-nowrap py-3 text-[14px] font-medium text-accent transition-colors hover:text-accent/80"
+                      className="flex shrink-0 items-center gap-1 whitespace-nowrap py-3 text-[14px] font-medium text-accent transition-colors hover:text-accent/80 focus-visible:outline-none"
                     >
                       עוד
                       <ChevronDown className="h-3 w-3" strokeWidth={2} />
