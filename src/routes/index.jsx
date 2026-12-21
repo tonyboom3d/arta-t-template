@@ -8,6 +8,8 @@ import { BrandsStrip } from "@/components/home/BrandsStrip";
 import { JournalSection } from "@/components/home/JournalSection";
 import { TrustBar } from "@/components/home/TrustBar";
 import { Newsletter } from "@/components/home/Newsletter";
+import { ReviewsSection } from "@/components/home/ReviewsSection";
+import { BranchesSection } from "@/components/home/BranchesSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,7 +36,9 @@ function HomePage() {
       <ProductGalleries />
       <JournalSection />
       <TrustBar />
+      <ReviewsSection />
       <Newsletter />
+      <BranchesSection />
     </>
   );
 }
