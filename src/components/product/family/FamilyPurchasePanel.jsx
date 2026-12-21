@@ -184,14 +184,17 @@ export function FamilyPurchasePanel({ family, products }) {
         <AccordionItem value="specs" className="border-border">
           <AccordionTrigger className="py-4 text-xs font-semibold hover:no-underline">מפרט הסדרה</AccordionTrigger>
           <AccordionContent className="pb-4">
-            <table className="w-full text-sm">
+            <table className="w-full table-fixed text-sm">
               <tbody>
                 {family.specs.map((spec) => (
                   <tr key={spec.label} className="border-b border-border last:border-b-0">
-                    <th scope="row" className="py-2 pl-4 text-right font-normal text-muted-foreground">
+                    <th
+                      scope="row"
+                      className="w-[42%] py-2 pe-4 text-start align-top font-normal text-muted-foreground"
+                    >
                       {spec.label}
                     </th>
-                    <td className="py-2 text-left font-medium">{spec.value}</td>
+                    <td className="break-words py-2 text-start align-top font-medium">{spec.value}</td>
                   </tr>
                 ))}
               </tbody>

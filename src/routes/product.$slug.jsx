@@ -93,7 +93,7 @@ function ProductPage() {
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-[10px] font-semibold tracking-[0.12em] text-muted-foreground">{product.brand}</p>
@@ -236,14 +236,19 @@ function ProductPage() {
                 מפרט טכני
               </AccordionTrigger>
               <AccordionContent className="pb-4">
-                <table className="w-full text-sm">
+                <table className="w-full table-fixed text-sm">
                   <tbody>
                     {specs.map((spec) => (
                       <tr key={spec.label} className="border-b border-border last:border-b-0">
-                        <th scope="row" className="py-2 pl-4 text-right font-normal text-muted-foreground">
+                        <th
+                          scope="row"
+                          className="w-[42%] py-2 pe-4 text-start align-top font-normal text-muted-foreground"
+                        >
                           {spec.label}
                         </th>
-                        <td className="py-2 text-left font-medium tabular-nums">{spec.value}</td>
+                        <td className="break-words py-2 text-start align-top font-medium tabular-nums">
+                          {spec.value}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
