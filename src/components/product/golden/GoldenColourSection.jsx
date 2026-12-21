@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { GoldenColourCard } from "@/components/product/golden/GoldenColourCard";
 import { GoldenColourDetail } from "@/components/product/golden/GoldenColourDetail";
 import { GoldenColourFilterBar } from "@/components/product/golden/GoldenColourFilterBar";
@@ -8,7 +8,7 @@ export function GoldenColourSection({ colours, onAdd }) {
   const [opacity, setOpacity] = useState("all");
   const [size, setSize] = useState("all");
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState(colours[0].name);
+  const [selected, setSelected] = useState(null);
 
   const visible = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -23,18 +23,10 @@ export function GoldenColourSection({ colours, onAdd }) {
     });
   }, [colours, opacity, query]);
 
-  const active = visible.find((colour) => colour.name === selected) || visible[0] || null;
+  const active = visible.find((colour) => colour.name === selected) || null;
   const sizes = size === "all" ? GOLDEN_SIZES : GOLDEN_SIZES.filter((item) => item.label === size);
 
-  const select = (name) => {
-    setSelected(name);
-    const detail = document.getElementById("golden-colour-detail");
-    if (!detail) return;
-    const rect = detail.getBoundingClientRect();
-    if (rect.top > window.innerHeight - 120) {
-      detail.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
+  const select = (name) => setSelected((current) => (current === name ? null : name));
 
   return (
     <section
@@ -64,24 +56,26 @@ export function GoldenColourSection({ colours, onAdd }) {
       {visible.length > 0 ? (
         <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4 lg:grid-cols-6">
           {visible.map((colour) => (
-            <GoldenColourCard
-              key={colour.name}
-              colour={colour}
-              active={active?.name === colour.name}
-              onSelect={() => select(colour.name)}
-            />
+            <Fragment key={colour.name}>
+              <GoldenColourCard
+                colour={colour}
+                active={active?.name === colour.name}
+                onSelect={() => select(colour.name)}
+              />
+              {active?.name === colour.name && (
+                <div className="col-span-full animate-in fade-in slide-in-from-top-2 duration-300 border-y border-border bg-secondary/30 px-4 py-6 lg:px-6">
+                  <GoldenColourDetail
+                    colour={active}
+                    sizes={sizes}
+                    onAdd={(item, qty) => onAdd(active, item, qty)}
+                  />
+                </div>
+              )}
+            </Fragment>
           ))}
         </div>
       ) : (
         <p className="mt-6 text-sm text-muted-foreground">לא נמצאו גוונים שמתאימים לסינון.</p>
-      )}
-
-      {active && (
-        <GoldenColourDetail
-          colour={active}
-          sizes={sizes}
-          onAdd={(item, qty) => onAdd(active, item, qty)}
-        />
       )}
     </section>
   );

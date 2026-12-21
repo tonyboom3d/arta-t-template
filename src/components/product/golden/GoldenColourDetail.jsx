@@ -4,7 +4,7 @@ export function GoldenColourDetail({ colour, sizes, onAdd }) {
   return (
     <div
       id="golden-colour-detail"
-      className="mt-8 grid scroll-mt-28 gap-6 border-t border-border pt-8 lg:grid-cols-[240px_1fr] lg:gap-10"
+      className="grid scroll-mt-28 gap-6 lg:grid-cols-[240px_1fr] lg:gap-10"
     >
       <div className="lg:sticky lg:top-32 lg:self-start">
         <div
