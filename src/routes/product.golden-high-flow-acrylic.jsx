@@ -1,11 +1,8 @@
-import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Heart, ShieldCheck, Truck } from "lucide-react";
 import { RatingStars } from "@/components/product/RatingStars";
 import { GoldenGallery } from "@/components/product/golden/GoldenGallery";
-import { GoldenColourPicker } from "@/components/product/golden/GoldenColourPicker";
-import { GoldenColourGrid } from "@/components/product/golden/GoldenColourGrid";
-import { GoldenSizeTable } from "@/components/product/golden/GoldenSizeTable";
+import { GoldenColourSection } from "@/components/product/golden/GoldenColourSection";
 import { GoldenSpecs } from "@/components/product/golden/GoldenSpecs";
 import { GOLDEN_COLOURS, GOLDEN_HIGHLIGHTS, GOLDEN_PRODUCT, GOLDEN_SIZES } from "@/data/golden";
 import { money } from "@/lib/format";
@@ -27,11 +24,9 @@ export const Route = createFileRoute("/product/golden-high-flow-acrylic")({
 
 function GoldenHighFlowPage() {
   const { addItem, toggleWishlist, isWished } = useStore();
-  const [colourIndex, setColourIndex] = useState(0);
 
-  const colour = GOLDEN_COLOURS[colourIndex];
   const wished = isWished(GOLDEN_PRODUCT.slug);
-  const add = (size, qty) =>
+  const add = (colour, size, qty) =>
     addItem(GOLDEN_PRODUCT, {
       size: { label: `${size.label} · ${colour.name}`, price: size.price },
       qty,
@@ -50,7 +45,7 @@ function GoldenHighFlowPage() {
       </div>
 
       <div className="mx-auto grid w-full max-w-[1600px] gap-10 px-5 py-8 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:px-12 lg:py-10">
-        <GoldenGallery colour={colour} />
+        <GoldenGallery />
 
         <div className="min-w-0">
           <div className="flex items-start justify-between gap-4">
@@ -94,11 +89,7 @@ function GoldenHighFlowPage() {
             ))}
           </ul>
 
-          <GoldenColourPicker colours={GOLDEN_COLOURS} selected={colourIndex} />
-
-          <GoldenSizeTable sizes={GOLDEN_SIZES} colour={colour} onAdd={add} />
-
-          <div className="mt-5 grid gap-2 text-[11px] text-muted-foreground sm:grid-cols-2">
+          <div className="mt-6 grid gap-2 text-[11px] text-muted-foreground sm:grid-cols-2">
             <p className="flex items-center gap-2">
               <Truck className="h-3.5 w-3.5" strokeWidth={1.75} />
               משלוח חינם מעל ₪299
@@ -113,7 +104,7 @@ function GoldenHighFlowPage() {
         </div>
       </div>
 
-      <GoldenColourGrid colours={GOLDEN_COLOURS} selected={colourIndex} onSelect={setColourIndex} />
+      <GoldenColourSection colours={GOLDEN_COLOURS} onAdd={add} />
 
     </div>
   );
