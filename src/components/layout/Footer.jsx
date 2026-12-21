@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Instagram, Mail, Phone } from "lucide-react";
+import { Image } from "@/components/ui/image";
 import { JOURNAL } from "@/data/catalog";
+import { LOGO_URL } from "@/lib/images";
 import { useStore } from "@/lib/store";
 
 const SHOP_LINKS = [
@@ -27,9 +29,8 @@ export function Footer() {
       <div className="mx-auto w-full max-w-[1600px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <Link to="/" className="inline-flex items-start gap-1">
-              <span className="font-display text-xl font-extrabold tracking-[0.2em]">ARTA</span>
-              <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            <Link to="/" aria-label="ARTA, לדף הבית" className="inline-flex items-center">
+              <Image src={LOGO_URL} alt="ARTA" originWidth={455} originHeight={115} className="h-8" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-primary-foreground/70">
               ציוד אמנות מקצועי לאמנים, סטודנטים ומאיירים. אנחנו בוחרים כל מוצר לפי איך שהוא מתנהג בעבודה עצמה,

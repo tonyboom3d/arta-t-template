@@ -13,7 +13,9 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { MegaMenu } from "@/components/layout/MegaMenu";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { SearchOverlay } from "@/components/layout/SearchOverlay";
+import { Image } from "@/components/ui/image";
 import { MEGA_GROUPS, NAV_LINKS } from "@/data/nav";
+import { LOGO_URL } from "@/lib/images";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
@@ -82,16 +84,14 @@ export function Header() {
             <Menu className="h-5 w-5" strokeWidth={1.5} />
           </button>
 
-          <Link to="/" className="flex shrink-0 items-start gap-1">
-            <span
-              className={cn(
-                "font-display font-extrabold leading-none tracking-[0.2em] text-foreground transition-all duration-300",
-                compact ? "text-lg" : "text-xl sm:text-[22px]"
-              )}
-            >
-              ARTA
-            </span>
-            <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+          <Link to="/" aria-label="ARTA, לדף הבית" className="flex shrink-0 items-center">
+            <Image
+              src={LOGO_URL}
+              alt="ARTA"
+              originWidth={455}
+              originHeight={115}
+              className={cn("transition-all duration-300", compact ? "h-6" : "h-7 sm:h-8")}
+            />
           </Link>
 
           <nav

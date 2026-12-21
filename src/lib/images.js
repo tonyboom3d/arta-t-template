@@ -37,3 +37,6 @@ export const IMAGES = {
 };
 
 export const imageFor = (key) => (key && IMAGES[key] ? IMAGES[key] : null);
+
+export const LOGO_URL =
+  "https://static.wixstatic.com/media/6b73e9_707865620f584e60902451749b612250~mv2.png";
