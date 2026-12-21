@@ -33,6 +33,7 @@ export const IMAGES = {
   "p-charcoal-set": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/7a31a98beadd638d9138164884615672_generated_b12f0c7b.png",
   "p-gesso": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/d339101e56d9e58b5e9bf8a5a6f341db_generated_6f793560.png",
   "p-lino-set": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/39886840e09de2cb6f14d53678362a1d_generated_c94f3c40.png",
+  "p-golden-high-flow": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/cae30845384452bb6fa9761c57fc7ee0_generated_image.png",
   "p-calligraphy-ink": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/5d074974c2c5efe8f127aab81761194c_generated_fa6ea56e.png",
 
   "brush-family-hero": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/93dabeafd7135340289df233dd0e3b50_generated_image.png",

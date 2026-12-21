@@ -1,6 +1,7 @@
 // קטלוג ARTA — מקור הנתונים של החנות.
 
 import { FAMILY_PRODUCTS } from "./families";
+import { GOLDEN_PRODUCT } from "./golden";
 
 export const CATEGORIES = [
   {
@@ -828,7 +829,7 @@ const BASE_PRODUCTS = [
   },
 ];
 
-export const PRODUCTS = [...BASE_PRODUCTS, ...FAMILY_PRODUCTS];
+export const PRODUCTS = [...BASE_PRODUCTS, ...FAMILY_PRODUCTS, GOLDEN_PRODUCT];
 
 export const JOURNAL = [
   {
