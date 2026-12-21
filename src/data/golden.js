@@ -13,8 +13,18 @@ const colour = (name, en, hex, pigment, opacity, lightfastness, note) => ({
 export const GOLDEN_IMAGE_KEY = "p-golden-high-flow";
 
 export const GOLDEN_SIZES = [
-  { label: "30 מ״ל", price: 42 },
-  { label: "118 מ״ל", price: 119 },
+  {
+    label: "30 מ״ל",
+    code: "GHF-030",
+    price: 42,
+    spec: "בקבוק 30 מ״ל עם מכסה מתקפל ופתח דק — מתאים במיוחד לעט מילוי ולעבודה מדויקת.",
+  },
+  {
+    label: "118 מ״ל",
+    code: "GHF-118",
+    price: 119,
+    spec: "בקבוק 118 מ״ל לעבודה שוטפת, למילוי חוזר של עטים ולשפיכה לכלי עבודה.",
+  },
 ];
 
 export const GOLDEN_HIGHLIGHTS = [

@@ -14,7 +14,7 @@ export function GoldenColourGrid({ colours, selected, onSelect }) {
         <p className="text-xs text-muted-foreground tabular-nums">{colours.length} גוונים בסדרה</p>
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+      <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4 lg:grid-cols-6">
         {colours.map((colour, index) => (
           <GoldenColourCard
             key={colour.name}

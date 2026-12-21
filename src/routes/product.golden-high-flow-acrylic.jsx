@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Heart, Minus, Plus, ShieldCheck, Truck } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Heart, ShieldCheck, Truck } from "lucide-react";
 import { RatingStars } from "@/components/product/RatingStars";
 import { GoldenGallery } from "@/components/product/golden/GoldenGallery";
 import { GoldenColourPicker } from "@/components/product/golden/GoldenColourPicker";
 import { GoldenColourGrid } from "@/components/product/golden/GoldenColourGrid";
+import { GoldenSizeTable } from "@/components/product/golden/GoldenSizeTable";
 import { GoldenSpecs } from "@/components/product/golden/GoldenSpecs";
 import { GOLDEN_COLOURS, GOLDEN_HIGHLIGHTS, GOLDEN_PRODUCT, GOLDEN_SIZES } from "@/data/golden";
 import { money } from "@/lib/format";
@@ -28,20 +28,17 @@ export const Route = createFileRoute("/product/golden-high-flow-acrylic")({
 function GoldenHighFlowPage() {
   const { addItem, toggleWishlist, isWished } = useStore();
   const [colourIndex, setColourIndex] = useState(0);
-  const [sizeIndex, setSizeIndex] = useState(0);
-  const [qty, setQty] = useState(1);
 
   const colour = GOLDEN_COLOURS[colourIndex];
-  const size = GOLDEN_SIZES[sizeIndex];
   const wished = isWished(GOLDEN_PRODUCT.slug);
-  const add = () =>
+  const add = (size, qty) =>
     addItem(GOLDEN_PRODUCT, {
       size: { label: `${size.label} · ${colour.name}`, price: size.price },
       qty,
     });
 
   return (
-    <div className="pb-24 lg:pb-0">
+    <div className="pb-4">
       <div className="mx-auto w-full max-w-[1600px] px-5 pt-6 sm:px-8 lg:px-12 lg:pt-8">
         <nav aria-label="נתיב ניווט" className="text-[11px] text-muted-foreground">
           <Link to="/" className="hover:text-foreground">דף הבית</Link>
@@ -97,59 +94,9 @@ function GoldenHighFlowPage() {
             ))}
           </ul>
 
-          <GoldenColourPicker colours={GOLDEN_COLOURS} selected={colourIndex} onSelect={setColourIndex} />
+          <GoldenColourPicker colours={GOLDEN_COLOURS} selected={colourIndex} />
 
-          <div className="mt-7">
-            <p className="text-[10px] font-semibold tracking-[0.12em] text-muted-foreground">מידה</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {GOLDEN_SIZES.map((item, index) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => setSizeIndex(index)}
-                  aria-pressed={sizeIndex === index}
-                  className={cn(
-                    "border px-3.5 py-2 text-xs transition-colors",
-                    sizeIndex === index
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border hover:border-primary"
-                  )}
-                >
-                  <span className="tabular-nums">{item.label}</span>
-                  <span className="ms-2 opacity-60 tabular-nums">{money(item.price)}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-7 flex items-stretch gap-3">
-            <div className="flex items-center border border-border">
-              <button
-                type="button"
-                onClick={() => setQty((value) => Math.max(1, value - 1))}
-                aria-label="הפחתת כמות"
-                className="grid h-12 w-10 place-items-center text-muted-foreground hover:text-foreground"
-              >
-                <Minus className="h-3.5 w-3.5" strokeWidth={2} />
-              </button>
-              <span className="w-8 text-center text-sm tabular-nums">{qty}</span>
-              <button
-                type="button"
-                onClick={() => setQty((value) => value + 1)}
-                aria-label="הגדלת כמות"
-                className="grid h-12 w-10 place-items-center text-muted-foreground hover:text-foreground"
-              >
-                <Plus className="h-3.5 w-3.5" strokeWidth={2} />
-              </button>
-            </div>
-            <Button
-              size="lg"
-              onClick={add}
-              className="h-12 flex-1 bg-accent text-accent-foreground hover:bg-accent/90"
-            >
-              הוספה לסל · {money(size.price * qty)}
-            </Button>
-          </div>
+          <GoldenSizeTable sizes={GOLDEN_SIZES} colour={colour} onAdd={add} />
 
           <div className="mt-5 grid gap-2 text-[11px] text-muted-foreground sm:grid-cols-2">
             <p className="flex items-center gap-2">
@@ -168,17 +115,6 @@ function GoldenHighFlowPage() {
 
       <GoldenColourGrid colours={GOLDEN_COLOURS} selected={colourIndex} onSelect={setColourIndex} />
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background px-5 py-3 lg:hidden">
-        <div className="flex items-center gap-3">
-          <div className="min-w-0">
-            <p className="truncate text-xs text-muted-foreground">{colour.name}</p>
-            <p className="font-display text-sm font-bold tabular-nums">{money(size.price * qty)}</p>
-          </div>
-          <Button onClick={add} className="ms-auto h-11 flex-1 bg-accent text-accent-foreground hover:bg-accent/90">
-            הוספה לסל
-          </Button>
-        </div>
-      </div>
     </div>
   );
 }
