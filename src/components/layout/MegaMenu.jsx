@@ -19,7 +19,7 @@ export function MegaMenu({ group }) {
                 {column.links.map((link) => (
                   <li key={link.label}>
                     <Link
-                      to="/shop"
+                      to={link.to || "/shop"}
                       search={link.search}
                       className="block text-[13px] text-foreground/85 transition-colors hover:text-accent"
                     >

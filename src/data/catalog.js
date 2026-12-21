@@ -1,5 +1,7 @@
 // קטלוג ARTA — מקור הנתונים של החנות.
 
+import { FAMILY_PRODUCTS } from "./families";
+
 export const CATEGORIES = [
   {
     name: "צבעי שמן",
@@ -86,7 +88,7 @@ export const CATEGORIES = [
 
 const sw = (name, hex, pigment, opacity, lightfastness) => ({ name, hex, pigment, opacity, lightfastness });
 
-export const PRODUCTS = [
+const BASE_PRODUCTS = [
   {
     name: "צבעי שמן Artists' — לבן טיטניום",
     slug: "artists-oil-colour-titanium-white",
@@ -825,6 +827,8 @@ export const PRODUCTS = [
     sort_order: 19,
   },
 ];
+
+export const PRODUCTS = [...BASE_PRODUCTS, ...FAMILY_PRODUCTS];
 
 export const JOURNAL = [
   {

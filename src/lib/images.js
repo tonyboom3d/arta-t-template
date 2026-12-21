@@ -34,6 +34,12 @@ export const IMAGES = {
   "p-gesso": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/d339101e56d9e58b5e9bf8a5a6f341db_generated_6f793560.png",
   "p-lino-set": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/39886840e09de2cb6f14d53678362a1d_generated_c94f3c40.png",
   "p-calligraphy-ink": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/5d074974c2c5efe8f127aab81761194c_generated_fa6ea56e.png",
+
+  "brush-family-hero": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/93dabeafd7135340289df233dd0e3b50_generated_image.png",
+  "brush-family-detail": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/446e4598d29b3a16f2817065e28686f7_generated_image.png",
+  "p-onyx-round": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/7c3fd97da83862e908b183a20405fe24_generated_image.png",
+  "p-onyx-flat": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/01e757864d54f85e10cb16a589ac6e0e_generated_image.png",
+  "p-onyx-mottler": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/c9c2dc6cfb48a188345ad0dce2b77032_generated_image.png",
 };
 
 export const imageFor = (key) => (key && IMAGES[key] ? IMAGES[key] : null);

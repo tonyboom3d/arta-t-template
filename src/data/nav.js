@@ -196,6 +196,7 @@ export const MEGA_GROUPS = [
         title: "עוד",
         links: [
           { label: "כל המכחולים", search: { type: "brush" } },
+          { label: "סדרת Onyx — 12 מכחולים", to: "/family/onyx-synthetic-brushes" },
           { label: "סטים", search: { q: "סט" } },
         ],
       },
