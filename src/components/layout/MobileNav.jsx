@@ -25,7 +25,7 @@ export function MobileNav({ open, onOpenChange }) {
                     {group.columns.flatMap((column) => column.links).map((link) => (
                       <li key={`${group.label}-${link.label}`}>
                         <Link
-                          to="/shop"
+                          to={link.to || "/shop"}
                           search={link.search}
                           onClick={() => onOpenChange(false)}
                           className="flex items-center justify-between text-[13px] text-muted-foreground"
