@@ -1,6 +1,8 @@
 // Studio photography used across the ARTA storefront, keyed by a stable slug.
 export const IMAGES = {
   hero: "https://media.base44.com/images/public/6b25c6508668855c5402cabb/72b96682404cab5497f1203b8499c1ee_generated_754c2408.png",
+  "hero-storefront":
+    "https://base44.app/api/apps/6b25c6508668855c5402cabb/files/mp/public/6b25c6508668855c5402cabb/c7e141c25f6d7745330835bcc619af1d_arta-storefront.jpeg",
 
   "category-oil": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/131cc2be308da6f45468a47a5f20c790_generated_f6f002f9.png",
   "category-acrylic": "https://media.base44.com/images/public/6b25c6508668855c5402cabb/512efe2187d99d6ed5d52ed5c79564d7_generated_c9955725.png",
