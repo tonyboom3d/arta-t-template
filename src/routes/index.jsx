@@ -24,8 +24,8 @@ export const Route = createFileRoute("/")({
 });
 
 // סדר הסקשנים בדף הבית, אחרי ההירו:
-// מבצעים · קטגוריות · מוצרים חדשים ורבי מכר · החנויות הפיזיות ·
-// מועדון לקוחות · מגזין · ביקורות לקוחות · מותגים (אחרון)
+// מבצעים · קטגוריות · מוצרים חדשים ורבי מכר · מועדון לקוחות ·
+// מגזין · ביקורות לקוחות · מותגים · החנויות הפיזיות (אחרון)
 function HomePage() {
   return (
     <>
@@ -33,11 +33,11 @@ function HomePage() {
       <SaleSection />
       <CategoryGrid />
       <NewAndBestsellers />
-      <BranchesSection />
       <ClubSection />
       <JournalSection />
       <ReviewsSection />
       <BrandsStrip />
+      <BranchesSection />
     </>
   );
 }
