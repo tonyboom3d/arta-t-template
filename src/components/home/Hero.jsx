@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { CtaButton } from "@/components/ui/cta-button";
 import { Image } from "@/components/ui/image";
 import { imageFor } from "@/lib/images";
@@ -55,8 +54,6 @@ export function Hero() {
     return () => clearTimeout(timer);
   }, [index]);
 
-  const go = (delta) => setIndex((value) => (value + delta + SLIDES.length) % SLIDES.length);
-
   return (
     <section className="relative h-[68vh] min-h-[480px] max-h-[780px] w-full overflow-hidden bg-primary">
       <AnimatePresence initial={false}>
@@ -99,28 +96,20 @@ export function Hero() {
               {slide.text}
             </motion.p>
 
-            <motion.div variants={itemVariants} className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div variants={itemVariants} className="mt-8">
               <CtaButton asChild variant="inverse" className="px-7">
                 <Link to="/shop" search={slide.primary.search}>
                   {slide.primary.label}
                   <ArrowLeft className="ms-1.5 h-4 w-4" strokeWidth={2} />
                 </Link>
               </CtaButton>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="h-12 border-white/40 bg-transparent px-7 text-white hover:bg-white hover:text-primary"
-              >
-                <Link to="/shop">לכל הקטלוג</Link>
-              </Button>
             </motion.div>
           </motion.div>
         </AnimatePresence>
       </div>
 
       <div className="absolute inset-x-0 bottom-6">
-        <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-[1600px] items-center justify-center px-5 sm:px-8 lg:px-12">
           <div className="flex items-center gap-2">
             {SLIDES.map((item, slideIndex) => (
               <button
@@ -147,25 +136,6 @@ export function Hero() {
                 )}
               </button>
             ))}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="שקופית קודמת"
-              className="grid h-10 w-10 place-items-center bg-background text-foreground transition-colors hover:bg-background/85"
-            >
-              <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label="שקופית הבאה"
-              className="grid h-10 w-10 place-items-center bg-background text-foreground transition-colors hover:bg-background/85"
-            >
-              <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
-            </button>
           </div>
         </div>
       </div>

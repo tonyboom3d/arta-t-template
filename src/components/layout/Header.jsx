@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import {
   DropdownMenu,
@@ -57,6 +57,15 @@ export function Header() {
 
   const openGroupData = MEGA_GROUPS.find((group) => group.label === openGroup);
 
+  // הפריט הנבחר בתפריט — אותה קטגוריה שנבחרה בקטלוג
+  const location = useLocation();
+  const isGroupActive = (group) => {
+    if (location.pathname !== "/shop") return false;
+    const keys = Object.keys(group.search || {});
+    if (!keys.length) return false;
+    return keys.every((key) => String(location.search?.[key] ?? "") === String(group.search[key]));
+  };
+
   return (
     <header className="sticky top-0 z-40 bg-background">
       <div
@@ -107,13 +116,17 @@ export function Header() {
                     search={group.search}
                     onFocus={() => setOpenGroup(group.label)}
                     aria-expanded={openGroup === group.label}
-                    className={cn(
-                      "flex items-center gap-1 whitespace-nowrap py-3 text-[17px] font-medium transition-colors",
-                      openGroup === group.label ? "text-accent" : "text-foreground hover:text-accent"
-                    )}
+                    className="group/nav relative flex items-center gap-1 whitespace-nowrap py-3 text-[17px] font-medium text-foreground"
                   >
                     {group.label}
                     <ChevronDown className="h-4 w-4" strokeWidth={2} />
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "pointer-events-none absolute inset-x-0 bottom-1 h-[2px] origin-right bg-foreground transition-transform duration-300 ease-out",
+                        isGroupActive(group) ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100"
+                      )}
+                    />
                   </Link>
                 </div>
               ))}
