@@ -27,9 +27,9 @@ const REVIEWS = [
   },
 ];
 
-function Stars() {
+function Stars({ className = "text-accent" }) {
   return (
-    <div className="flex items-center gap-0.5 text-accent" aria-label="חמישה כוכבים מתוך חמישה">
+    <div className={`flex items-center gap-0.5 ${className}`} aria-label="חמישה כוכבים מתוך חמישה">
       {Array.from({ length: 5 }).map((_, index) => (
         <Star key={index} className="h-3.5 w-3.5 fill-current" strokeWidth={1} />
       ))}
@@ -40,23 +40,20 @@ function Stars() {
 export function ReviewsSection() {
   return (
     <section className="border-t border-border bg-background">
-      <div className="mx-auto w-full max-w-[1600px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="text-center">
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground">ביקורות לקוחות</p>
-            <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-              מה אמנים מספרים אחרי שהם עובדים איתנו
-            </h2>
-          </div>
-          <div className="flex items-center gap-3">
-            <Stars />
-            <p className="text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">4.9</span> מתוך 5 · 1,284 ביקורות
-            </p>
-          </div>
+      {/* פס שחור לכותרת בלבד — שאר הסקשן נשאר לבן. */}
+      <div className="bg-foreground px-5 py-5 text-center text-background sm:px-8 lg:py-6">
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-background/65">ביקורות לקוחות</p>
+        <h2 className="mt-1.5 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">אמנים מספרים</h2>
+        <div className="mt-3 flex items-center justify-center gap-3">
+          <Stars className="text-background" />
+          <p className="text-sm text-background/65">
+            <span className="font-semibold text-background">4.9</span> מתוך 5 · 1,284 ביקורות
+          </p>
         </div>
+      </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto w-full max-w-[1600px] px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {REVIEWS.map((review) => (
             <figure key={review.name} className="flex h-full flex-col border border-border bg-secondary/40 p-6">
               <Stars />
