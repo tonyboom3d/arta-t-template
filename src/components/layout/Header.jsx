@@ -72,14 +72,14 @@ export function Header() {
         <div
           className={cn(
             "mx-auto flex w-full max-w-[1600px] items-center gap-3 px-5 transition-all duration-300 sm:px-8 lg:gap-5 lg:px-10",
-            compact ? "h-12" : "h-14 lg:h-[62px]"
+            compact ? "h-14" : "h-16 lg:h-[78px]"
           )}
         >
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="פתיחת תפריט"
-            className="grid h-9 w-9 shrink-0 place-items-center text-foreground lg:hidden"
+            className="grid h-10 w-10 shrink-0 place-items-center text-foreground lg:hidden"
           >
             <Menu className="h-5 w-5" strokeWidth={1.5} />
           </button>
@@ -90,7 +90,7 @@ export function Header() {
               alt="ARTA"
               originWidth={455}
               originHeight={115}
-              className={cn("transition-all duration-300", compact ? "h-6" : "h-7 sm:h-8")}
+              className={cn("transition-all duration-300", compact ? "h-7" : "h-8 sm:h-10")}
             />
           </Link>
 
@@ -108,12 +108,12 @@ export function Header() {
                     onFocus={() => setOpenGroup(group.label)}
                     aria-expanded={openGroup === group.label}
                     className={cn(
-                      "flex items-center gap-1 whitespace-nowrap py-3 text-[14px] font-medium transition-colors",
+                      "flex items-center gap-1 whitespace-nowrap py-3 text-[17px] font-medium transition-colors",
                       openGroup === group.label ? "text-accent" : "text-foreground hover:text-accent"
                     )}
                   >
                     {group.label}
-                    <ChevronDown className="h-3 w-3" strokeWidth={2} />
+                    <ChevronDown className="h-4 w-4" strokeWidth={2} />
                   </Link>
                 </div>
               ))}
@@ -123,10 +123,10 @@ export function Header() {
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
-                      className="flex shrink-0 items-center gap-1 whitespace-nowrap py-3 text-[14px] font-medium text-accent transition-colors hover:text-accent/80 focus-visible:outline-none"
+                      className="flex shrink-0 items-center gap-1 whitespace-nowrap py-3 text-[17px] font-medium text-accent transition-colors hover:text-accent/80 focus-visible:outline-none"
                     >
                       עוד
-                      <ChevronDown className="h-3 w-3" strokeWidth={2} />
+                      <ChevronDown className="h-4 w-4" strokeWidth={2} />
                     </button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent
@@ -159,7 +159,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="hidden h-9 w-44 shrink-0 items-center gap-2 border border-border bg-secondary/60 px-3 text-right text-[13px] text-muted-foreground transition-colors hover:border-primary hover:bg-background md:flex lg:w-52"
+            className="hidden h-11 w-48 shrink-0 items-center gap-2 border border-border bg-secondary/60 px-3.5 text-right text-base text-muted-foreground transition-colors hover:border-primary hover:bg-background md:flex lg:w-60"
           >
             <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span className="truncate">חיפוש צבע, מותג או נייר</span>
@@ -170,14 +170,14 @@ export function Header() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="חיפוש"
-              className="grid h-9 w-9 place-items-center text-foreground md:hidden"
+              className="grid h-10 w-10 place-items-center text-foreground md:hidden"
             >
               <Search className="h-5 w-5" strokeWidth={1.5} />
             </button>
 
             <DropdownMenu dir="rtl">
               <DropdownMenuTrigger asChild>
-                <button type="button" aria-label="החשבון שלי" className="hidden h-9 w-9 place-items-center text-foreground hover:text-accent sm:grid">
+                <button type="button" aria-label="החשבון שלי" className="hidden h-10 w-10 place-items-center text-foreground hover:text-accent sm:grid">
                   <User className="h-5 w-5" strokeWidth={1.5} />
                 </button>
               </DropdownMenuTrigger>
@@ -205,11 +205,11 @@ export function Header() {
             <Link
               to="/wishlist"
               aria-label={`מועדפים, ${wishlist.length} שמורים`}
-              className="relative grid h-9 w-9 place-items-center text-foreground hover:text-accent"
+              className="relative grid h-10 w-10 place-items-center text-foreground hover:text-accent"
             >
               <Heart className="h-5 w-5" strokeWidth={1.5} />
               {wishlist.length > 0 && (
-                <span className="absolute -left-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-semibold tabular-nums text-accent-foreground">
+                <span className="absolute -left-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 count-badge font-semibold tabular-nums text-accent-foreground">
                   {wishlist.length}
                 </span>
               )}
@@ -219,11 +219,11 @@ export function Header() {
               type="button"
               onClick={openCart}
               aria-label={`סל קניות, ${count} פריטים`}
-              className="relative grid h-9 w-9 place-items-center text-foreground hover:text-accent"
+              className="relative grid h-10 w-10 place-items-center text-foreground hover:text-accent"
             >
               <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
               {count > 0 && (
-                <span className="absolute -left-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-semibold tabular-nums text-accent-foreground">
+                <span className="absolute -left-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 count-badge font-semibold tabular-nums text-accent-foreground">
                   {count}
                 </span>
               )}

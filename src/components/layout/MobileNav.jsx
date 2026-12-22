@@ -17,7 +17,7 @@ export function MobileNav({ open, onOpenChange }) {
           <Accordion type="multiple" className="w-full">
             {MEGA_GROUPS.map((group) => (
               <AccordionItem key={group.label} value={group.label} className="border-border">
-                <AccordionTrigger className="py-3 text-[13px] font-medium hover:no-underline">
+                <AccordionTrigger className="py-4 text-lg font-medium hover:no-underline">
                   {group.label}
                 </AccordionTrigger>
                 <AccordionContent className="pb-3">
@@ -28,7 +28,7 @@ export function MobileNav({ open, onOpenChange }) {
                           to={link.to || "/shop"}
                           search={link.search}
                           onClick={() => onOpenChange(false)}
-                          className="flex items-center justify-between text-[13px] text-muted-foreground"
+                          className="flex items-center justify-between text-base text-muted-foreground"
                         >
                           {link.label}
                           <ChevronLeft className="h-3 w-3" strokeWidth={2} />
@@ -50,19 +50,19 @@ export function MobileNav({ open, onOpenChange }) {
                     hash={link.hash}
                     search={link.search}
                     onClick={() => onOpenChange(false)}
-                    className="text-[13px] font-medium"
+                    className="text-base font-medium"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/wishlist" onClick={() => onOpenChange(false)} className="text-[13px] font-medium">
+                <Link to="/wishlist" onClick={() => onOpenChange(false)} className="text-base font-medium">
                   מוצרים שמורים
                 </Link>
               </li>
               <li>
-                <Link to="/journal" onClick={() => onOpenChange(false)} className="text-[13px] font-medium">
+                <Link to="/journal" onClick={() => onOpenChange(false)} className="text-base font-medium">
                   מגזין ARTA
                 </Link>
               </li>
