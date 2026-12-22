@@ -62,17 +62,19 @@ export function Hero() {
 
   return (
     <section className="relative h-[68vh] min-h-[480px] max-h-[780px] w-full overflow-hidden bg-primary">
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         <motion.div
           key={slide.key}
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ opacity: { duration: 0.9 }, scale: { duration: 7, ease: "linear" } }}
-          className="absolute inset-0"
+          transition={{ opacity: { duration: 0.9 }, exit: { duration: 0.5 } }}
+          className="absolute inset-0 overflow-hidden"
         >
           {imageFor(slide.key) && (
-            <Image src={imageFor(slide.key)} alt={slide.title} className="h-full w-full object-cover" />
+            <div className="arta-hero-zoom h-full w-full" style={{ animationDuration: `${SLIDE_MS}ms` }}>
+              <Image src={imageFor(slide.key)} alt={slide.title} className="h-full w-full object-cover" />
+            </div>
           )}
         </motion.div>
       </AnimatePresence>

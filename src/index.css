@@ -148,6 +148,22 @@
   }
 }
 
+@keyframes arta-hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* זום־אאוט איטי על תמונת ההירו, מתחיל מיד עם עליית השקופית. */
+.arta-hero-zoom {
+  animation-name: arta-hero-zoom;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
 .arta-timer-fill {
   transform-origin: right;
   animation-name: arta-timer;
