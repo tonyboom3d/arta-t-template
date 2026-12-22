@@ -6,6 +6,7 @@ import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import { CtaButton } from "@/components/ui/cta-button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { BirthDatePicker } from "@/components/home/BirthDatePicker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { IMAGES } from "@/lib/images";
@@ -125,14 +126,12 @@ export function ClubSection() {
                     />
                   </div>
 
-                  <div className="space-y-2">
+                  <div className="space-y-2 sm:col-span-2">
                     <Label htmlFor="club-birth">תאריך לידה</Label>
-                    <Input
+                    <BirthDatePicker
                       id="club-birth"
-                      type="date"
                       value={form.birth_date}
-                      onChange={setField("birth_date")}
-                      className="h-11 rounded-md border-border bg-background"
+                      onChange={(value) => setForm((current) => ({ ...current, birth_date: value }))}
                     />
                   </div>
                 </div>
