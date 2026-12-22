@@ -38,7 +38,7 @@ export function ProductCard({ product }) {
 
         <div className="absolute right-3 top-3 flex flex-col items-start gap-1.5">
           {onSale && (
-            <span className="bg-accent px-2 py-1 text-[10px] font-semibold text-accent-foreground">מבצע</span>
+            <span className="bg-highlight px-2 py-1 text-[10px] font-semibold text-highlight-foreground">מבצע</span>
           )}
           {product.badge === "new" && (
             <span className="bg-primary px-2 py-1 text-[10px] font-semibold text-primary-foreground">חדש</span>

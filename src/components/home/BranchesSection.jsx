@@ -18,13 +18,13 @@ export function BranchesSection() {
       <div className="mx-auto w-full max-w-[1600px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-accent-foreground/70">
+            <p className="text-center text-[11px] font-semibold tracking-[0.14em] text-accent-foreground/70">
               שני סניפים · תל אביב וראשון לציון
             </p>
-            <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h2 className="mt-3 text-center font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
               בואו להרגיש את הצבע מקרוב
             </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-accent-foreground/80">
+            <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-accent-foreground/80">
               בשני הסניפים תוכלו לפתוח שפופרת, למתוח נייר על שולחן העבודה ולקבל ייעוץ מהצוות שלנו. בלי לחץ לקנות.
             </p>
 

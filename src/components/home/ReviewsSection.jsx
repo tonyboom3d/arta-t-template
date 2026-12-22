@@ -42,7 +42,7 @@ export function ReviewsSection() {
     <section className="border-t border-border bg-background">
       <div className="mx-auto w-full max-w-[1600px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+          <div className="text-center">
             <p className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground">ביקורות לקוחות</p>
             <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
               מה אמנים מספרים אחרי שהם עובדים איתנו

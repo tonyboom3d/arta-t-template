@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Heart, Minus, Plus, ShieldCheck, Truck } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { CtaButton } from "@/components/ui/cta-button";
 import { RatingStars } from "@/components/product/RatingStars";
 import { money } from "@/lib/format";
 import { useStore } from "@/lib/store";
@@ -62,7 +63,7 @@ export function FamilyPurchasePanel({ family, products }) {
         {compareAt && compareAt > active.price && (
           <>
             <span className="text-sm text-muted-foreground line-through">{money(compareAt)}</span>
-            <span className="bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-foreground">
+            <span className="bg-highlight px-2 py-0.5 text-[10px] font-semibold text-highlight-foreground">
               חיסכון {money(compareAt - active.price)}
             </span>
           </>
@@ -144,15 +145,14 @@ export function FamilyPurchasePanel({ family, products }) {
             <Plus className="h-3.5 w-3.5" strokeWidth={2} />
           </button>
         </div>
-        <Button
-          size="lg"
+        <CtaButton
           onClick={() =>
             addItem(active, { size: { label: active.variant.size, price: active.price }, qty })
           }
-          className="h-12 flex-1 bg-accent text-accent-foreground hover:bg-accent/90"
+          className="flex-1"
         >
           הוספה לסל · {money(active.price * qty)}
-        </Button>
+        </CtaButton>
       </div>
 
       <div className="mt-5 grid gap-2 text-[11px] text-muted-foreground sm:grid-cols-2">

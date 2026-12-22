@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CtaButton } from "@/components/ui/cta-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Image } from "@/components/ui/image";
@@ -98,12 +99,12 @@ function CheckoutPage() {
         </div>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
+          <CtaButton asChild>
             <Link to="/shop">המשך קניות</Link>
-          </Button>
-          <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+          </CtaButton>
+          <CtaButton asChild variant="outline">
             <Link to="/journal">לקרוא מדריך</Link>
-          </Button>
+          </CtaButton>
         </div>
       </div>
     );
@@ -114,9 +115,9 @@ function CheckoutPage() {
       <div className="mx-auto w-full max-w-xl px-5 py-24 text-center">
         <h1 className="font-display text-2xl font-extrabold tracking-tight">הסל ריק</h1>
         <p className="mt-2 text-sm text-muted-foreground">הוסיפו שפופרת, בלוק או מכחול והקופה תיפתח.</p>
-        <Button asChild className="mt-6 bg-accent text-accent-foreground hover:bg-accent/90">
+        <CtaButton asChild className="mt-6">
           <Link to="/shop">לקטלוג</Link>
-        </Button>
+        </CtaButton>
       </div>
     );
   }
@@ -179,9 +180,9 @@ function CheckoutPage() {
             </div>
           </fieldset>
 
-          <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+          <CtaButton type="submit" className="w-full">
             השלמת הזמנת הדגמה · {money(subtotal + shipping)}
-          </Button>
+          </CtaButton>
         </form>
 
         <aside className="lg:sticky lg:top-36 lg:self-start">

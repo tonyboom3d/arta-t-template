@@ -5,7 +5,7 @@ import { TECHNIQUES } from "@/data/catalog";
 export function TechniqueSection() {
   return (
     <section id="techniques" className="mx-auto w-full max-w-[1600px] scroll-mt-32 px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
-      <div className="max-w-xl">
+      <div className="mx-auto max-w-xl text-center">
         <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">לפי טכניקה</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           בחרו את התחום שאתם עובדים בו, ואנחנו נראה לכם את החומרים שמחזיקים בו לאורך זמן, לא את אלה שמצטלמים טוב.

@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CtaButton } from "@/components/ui/cta-button";
 import { FamilyGallery } from "@/components/product/family/FamilyGallery";
 import { FamilyPurchasePanel } from "@/components/product/family/FamilyPurchasePanel";
 import { FamilyVariants } from "@/components/product/family/FamilyVariants";
@@ -126,9 +127,9 @@ function FamilyPage() {
             <p className="truncate text-xs text-muted-foreground">{family.name}</p>
             <p className="font-display text-sm font-bold">{products.length} מכחולים</p>
           </div>
-          <Button asChild className="ms-auto h-11 flex-1 bg-accent text-accent-foreground hover:bg-accent/90">
+          <CtaButton asChild className="ms-auto flex-1">
             <a href="#variants">בחירת מידה והוספה לסל</a>
-          </Button>
+          </CtaButton>
         </div>
       </div>
     </div>

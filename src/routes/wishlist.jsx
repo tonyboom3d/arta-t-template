@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CtaButton } from "@/components/ui/cta-button";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { useProducts } from "@/lib/useCatalog";
 import { useStore } from "@/lib/store";
@@ -42,9 +43,9 @@ function WishlistPage() {
           <div className="border border-dashed border-border px-6 py-16 text-center">
             <Heart className="mx-auto h-7 w-7 text-border" strokeWidth={1.25} />
             <p className="mt-4 font-display text-sm font-semibold">המועדפים ריקים</p>
-            <Button asChild className="mt-5 bg-accent text-accent-foreground hover:bg-accent/90">
+            <CtaButton asChild className="mt-5">
               <Link to="/shop">לקטלוג</Link>
-            </Button>
+            </CtaButton>
           </div>
         )}
       </div>

@@ -34,7 +34,7 @@ export function GoldenColourSection({ colours, onAdd }) {
       className="mx-auto w-full max-w-[1600px] scroll-mt-28 px-5 py-12 sm:px-8 lg:px-12 lg:py-16"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <div>
+        <div className="text-center">
           <p className="text-[10px] font-semibold tracking-[0.12em] text-muted-foreground">סדרת High Flow</p>
           <h2 className="mt-1.5 font-display text-xl font-extrabold tracking-tight sm:text-2xl">בחירת גוון</h2>
         </div>

@@ -29,9 +29,9 @@ export function FamilyVariants({ family, products }) {
       className="mx-auto w-full max-w-[1600px] scroll-mt-32 border-t border-border px-5 py-12 sm:px-8 lg:px-12 lg:py-16"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
+        <div className="text-center">
           <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">כל המכחולים בסדרה</h2>
-          <p className="mt-2 max-w-lg text-sm text-muted-foreground">
+          <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground">
             כל מידה נמכרת בנפרד. אפשר להוסיף כמה מכחולים לסל ישירות מהטבלה.
           </p>
         </div>

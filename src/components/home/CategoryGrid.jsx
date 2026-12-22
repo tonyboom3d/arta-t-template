@@ -47,9 +47,9 @@ export function CategoryGrid() {
 
   return (
     <section className="mx-auto w-full max-w-[1600px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
-      <div>
+      <div className="text-center">
         <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">לפי קטגוריה</h2>
-        <p className="mt-2 max-w-lg text-sm text-muted-foreground">
+        <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground">
           המדפים שמכסים את כל תהליך העבודה, מהיסוד הראשון ועד הזיגוג האחרון.
         </p>
       </div>

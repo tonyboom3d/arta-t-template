@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { CtaButton } from "@/components/ui/cta-button";
 import { Image } from "@/components/ui/image";
 import { imageFor } from "@/lib/images";
 import { cn } from "@/lib/utils";
@@ -94,17 +95,17 @@ export function Hero() {
             >
               {slide.title}
             </motion.h1>
-            <motion.p variants={itemVariants} className="mt-5 max-w-xl text-sm leading-relaxed text-white/75 sm:text-[15px]">
+            <motion.p variants={itemVariants} className="mt-5 max-w-xl text-xl leading-relaxed text-white/75">
               {slide.text}
             </motion.p>
 
             <motion.div variants={itemVariants} className="mt-8 flex flex-wrap items-center gap-3">
-              <Button asChild size="lg" className="h-12 bg-accent px-7 text-accent-foreground hover:bg-accent/90">
+              <CtaButton asChild variant="inverse" className="px-7">
                 <Link to="/shop" search={slide.primary.search}>
                   {slide.primary.label}
                   <ArrowLeft className="ms-1.5 h-4 w-4" strokeWidth={2} />
                 </Link>
-              </Button>
+              </CtaButton>
               <Button
                 asChild
                 size="lg"
@@ -140,7 +141,7 @@ export function Hero() {
                 {slideIndex === index && (
                   <span
                     key={`fill-${index}`}
-                    className="arta-timer-fill absolute inset-y-0 right-0 block w-full bg-accent"
+                    className="arta-timer-fill absolute inset-y-0 right-0 block w-full bg-white"
                     style={{ animationDuration: `${SLIDE_MS}ms` }}
                   />
                 )}
@@ -153,7 +154,7 @@ export function Hero() {
               type="button"
               onClick={() => go(-1)}
               aria-label="שקופית קודמת"
-              className="grid h-10 w-10 place-items-center bg-accent text-accent-foreground transition-colors hover:bg-accent/90"
+              className="grid h-10 w-10 place-items-center bg-background text-foreground transition-colors hover:bg-background/85"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
             </button>
@@ -161,7 +162,7 @@ export function Hero() {
               type="button"
               onClick={() => go(1)}
               aria-label="שקופית הבאה"
-              className="grid h-10 w-10 place-items-center bg-accent text-accent-foreground transition-colors hover:bg-accent/90"
+              className="grid h-10 w-10 place-items-center bg-background text-foreground transition-colors hover:bg-background/85"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
             </button>

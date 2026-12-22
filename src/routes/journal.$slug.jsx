@@ -80,7 +80,7 @@ function JournalPostPage() {
       {others.length > 0 && (
         <section className="border-t border-border">
           <div className="mx-auto w-full max-w-[1600px] px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
-            <h2 className="font-display text-xl font-extrabold tracking-tight">עוד במגזין</h2>
+            <h2 className="text-center font-display text-xl font-extrabold tracking-tight">עוד במגזין</h2>
             <div className="mt-7 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((item) => (
                 <JournalCard key={item.slug} post={item} />

@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Heart, Minus, Plus, ShieldCheck, Truck } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { CtaButton } from "@/components/ui/cta-button";
 import { Image } from "@/components/ui/image";
 import { RatingStars } from "@/components/product/RatingStars";
 import { ProductGrid } from "@/components/product/ProductGrid";
@@ -210,13 +211,9 @@ function ProductPage() {
                 <Plus className="h-3.5 w-3.5" strokeWidth={2} />
               </button>
             </div>
-            <Button
-              size="lg"
-              onClick={() => addItem(product, { size, qty })}
-              className="h-12 flex-1 bg-accent text-accent-foreground hover:bg-accent/90"
-            >
+            <CtaButton onClick={() => addItem(product, { size, qty })} className="flex-1">
               הוספה לסל · {money(price * qty)}
-            </Button>
+            </CtaButton>
           </div>
 
           <div className="mt-5 grid gap-2 text-[11px] text-muted-foreground sm:grid-cols-2">
@@ -278,7 +275,7 @@ function ProductPage() {
 
       {related.length > 0 && (
         <section className="mx-auto w-full max-w-[1600px] border-t border-border px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
-          <h2 className="font-display text-xl font-extrabold tracking-tight sm:text-2xl">למי שקנה את זה, הוסיף גם</h2>
+          <h2 className="text-center font-display text-xl font-extrabold tracking-tight sm:text-2xl">למי שקנה את זה, הוסיף גם</h2>
           <div className="mt-7">
             <ProductGrid products={related} />
           </div>

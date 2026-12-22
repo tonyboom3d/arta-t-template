@@ -3,6 +3,7 @@ import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import { CtaButton } from "@/components/ui/cta-button";
 import { FreeShippingMeter } from "@/components/cart/FreeShippingMeter";
 import { imageFor } from "@/lib/images";
 import { money } from "@/lib/format";
@@ -89,11 +90,11 @@ export function CartDrawer() {
                 <span className="font-display text-lg font-bold tabular-nums">{money(subtotal)}</span>
               </div>
               <p className="mt-1 text-[11px] text-muted-foreground">המשלוח מחושב בקופה. המחירים כוללים מע״מ.</p>
-              <Button asChild className="mt-4 w-full bg-accent text-accent-foreground hover:bg-accent/90" size="lg">
+              <CtaButton asChild className="mt-4 w-full">
                 <Link to="/checkout" onClick={closeCart}>
                   לתשלום
                 </Link>
-              </Button>
+              </CtaButton>
               <button
                 type="button"
                 onClick={closeCart}

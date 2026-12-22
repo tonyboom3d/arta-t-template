@@ -7,7 +7,7 @@ const pinIcon = (active) =>
     className: "arta-map-pin",
     html: `<span style="display:block;width:${active ? 18 : 13}px;height:${
       active ? 18 : 13
-    }px;border-radius:999px;background:#fff;border:3px solid #c8102e;box-shadow:0 0 0 4px rgba(255,255,255,0.5)"></span>`,
+    }px;border-radius:999px;background:#fff;border:3px solid #0d0d0d;box-shadow:0 0 0 4px rgba(255,255,255,0.5)"></span>`,
     iconSize: active ? [18, 18] : [13, 13],
     iconAnchor: active ? [9, 9] : [6.5, 6.5],
   });

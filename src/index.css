@@ -17,13 +17,15 @@
     --secondary-foreground: 0 0% 6.7%;
     --muted: 0 0% 96.5%;
     --muted-foreground: 0 0% 40%;
-    --accent: 350 85% 42%;
+    --accent: 0 0% 6.7%;
     --accent-foreground: 0 0% 100%;
+    --highlight: 48 96% 53%;
+    --highlight-foreground: 0 0% 6.7%;
     --destructive: 350 85% 42%;
     --destructive-foreground: 0 0% 100%;
     --border: 0 0% 89.8%;
     --input: 0 0% 89.8%;
-    --ring: 350 85% 42%;
+    --ring: 0 0% 6.7%;
     --radius: 0.375rem;
     --chart-1: 350 85% 42%;
     --chart-2: 0 0% 6.7%;
@@ -57,13 +59,15 @@
     --secondary-foreground: 0 0% 98%;
     --muted: 0 0% 14%;
     --muted-foreground: 0 0% 64%;
-    --accent: 350 80% 48%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 0 0% 98%;
+    --accent-foreground: 0 0% 6.7%;
+    --highlight: 48 96% 53%;
+    --highlight-foreground: 0 0% 6.7%;
     --destructive: 350 80% 48%;
     --destructive-foreground: 0 0% 100%;
     --border: 0 0% 18%;
     --input: 0 0% 18%;
-    --ring: 350 80% 48%;
+    --ring: 0 0% 90%;
     --chart-1: 350 80% 48%;
     --chart-2: 0 0% 90%;
     --chart-3: 0 0% 64%;
@@ -114,6 +118,18 @@
 
   .no-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Minimum body text size of 16px, site-wide. */
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[11px\],
+  .text-\[12px\],
+  .text-\[13px\],
+  .text-\[14px\],
+  .text-\[15px\] {
+    font-size: 1rem;
+    line-height: 1.5rem;
   }
 }
 

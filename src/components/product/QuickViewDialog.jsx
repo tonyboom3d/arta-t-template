@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Minus, Plus, ShieldCheck, Truck } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { CtaButton } from "@/components/ui/cta-button";
 import { Image } from "@/components/ui/image";
 import { RatingStars } from "@/components/product/RatingStars";
 import { imageFor } from "@/lib/images";
@@ -155,16 +156,16 @@ export function QuickViewDialog({ product, open, onOpenChange }) {
                   <Plus className="h-3 w-3" strokeWidth={2} />
                 </button>
               </div>
-              <Button
+              <CtaButton
                 onClick={() => {
                   addItem(product, { size, qty });
                   onOpenChange(false);
                 }}
-                className="h-11 flex-1 bg-accent text-accent-foreground hover:bg-accent/90"
+                className="flex-1"
               >
                 {inCartNow ? <Check className="me-1.5 h-4 w-4" strokeWidth={3} /> : null}
                 הוספה לסל · {money(price * qty)}
-              </Button>
+              </CtaButton>
             </div>
 
             <div className="mt-3 grid gap-1.5 text-[11px] text-muted-foreground sm:grid-cols-2">

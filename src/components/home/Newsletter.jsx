@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
+import { CtaButton } from "@/components/ui/cta-button";
 import { Input } from "@/components/ui/input";
 
 export function Newsletter() {
@@ -29,11 +30,11 @@ export function Newsletter() {
       <div className="mx-auto w-full max-w-[1600px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">המכתב של ARTA</p>
-            <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <p className="text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">המכתב של ARTA</p>
+            <h2 className="mt-3 text-center font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
               טיפים, השקות ומבצעים לאמנים.
             </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+            <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-muted-foreground">
               מייל אחד בחודש: הערת טכניקה, מוצר חדש ששווה להכיר, והטבה שקטה למנויים. בלי רעש.
             </p>
           </div>
@@ -55,13 +56,13 @@ export function Newsletter() {
                   aria-label="כתובת אימייל"
                   className="h-11 rounded-none border-border bg-background"
                 />
-                <Button
+                <CtaButton
                   type="submit"
                   disabled={status === "sending"}
-                  className="h-11 shrink-0 bg-accent px-6 text-accent-foreground hover:bg-accent/90"
+                  className="h-11 shrink-0 px-6"
                 >
                   {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} /> : "הרשמה"}
-                </Button>
+                </CtaButton>
               </form>
             )}
             {error && <p className="mt-2 text-xs text-destructive">{error}</p>}

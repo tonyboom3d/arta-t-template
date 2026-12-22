@@ -48,9 +48,9 @@ export function ProductRail({
 
   return (
     <section className={cn("mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12", spacing)}>
-      <div>
+      <div className="text-center">
         <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h2>
-        {subtitle && <p className="mt-2 max-w-lg text-sm text-muted-foreground">{subtitle}</p>}
+        {subtitle && <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground">{subtitle}</p>}
       </div>
 
       <div className="mt-3 flex items-center justify-between gap-4">
