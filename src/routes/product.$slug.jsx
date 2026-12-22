@@ -95,50 +95,39 @@ function ProductPage() {
         </div>
 
         <div className="min-w-0">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-[10px] font-semibold tracking-[0.12em] text-muted-foreground">{product.brand}</p>
-              <h1 className="mt-2 font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
-                {product.name}
-              </h1>
-            </div>
-            <button
-              type="button"
-              onClick={() => toggleWishlist(product.slug)}
-              aria-pressed={wished}
-              aria-label={wished ? "הסרה מהמועדפים" : "שמירה במועדפים"}
-              className="mt-1 grid h-10 w-10 shrink-0 place-items-center border border-border hover:border-accent hover:text-accent"
-            >
-              <Heart className={cn("h-4 w-4", wished && "fill-accent text-accent")} strokeWidth={1.5} />
-            </button>
+          <div>
+            <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground">{product.brand}</p>
+            <h1 className="mt-2 font-display text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl">
+              {product.name}
+            </h1>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <RatingStars rating={product.rating} count={product.review_count} size={13} />
-            <span className="text-[11px] text-muted-foreground">
+            <RatingStars rating={product.rating} count={product.review_count} size={15} />
+            <span className="text-sm text-muted-foreground">
               {product.in_stock ? "במלאי, נשלח תוך 24 שעות" : "בהזמנה מוקדמת, אספקה תוך 5–7 ימים"}
             </span>
           </div>
 
           <div className="mt-5 flex flex-wrap items-baseline gap-3 tabular-nums">
-            <span className="font-display text-2xl font-bold">{money(price)}</span>
+            <span className="font-display text-3xl font-bold">{money(price)}</span>
             {compareAt && compareAt > price && (
               <>
-                <span className="text-sm text-muted-foreground line-through">{money(compareAt)}</span>
-                <span className="bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-foreground">
+                <span className="text-base text-muted-foreground line-through">{money(compareAt)}</span>
+                <span className="bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground">
                   חיסכון {money(compareAt - price)}
                 </span>
               </>
             )}
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{product.short_description}</p>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">{product.short_description}</p>
 
           {product.swatches?.length > 0 && (
             <div className="mt-7">
-              <div className="flex items-baseline justify-between">
-                <p className="text-[10px] font-semibold tracking-[0.12em] text-muted-foreground">גוון</p>
-                <p className="text-xs font-medium">{swatch?.name}</p>
+              <div className="flex items-baseline justify-between gap-3">
+                <p className="text-base font-semibold">{swatch?.name}</p>
+                <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground">גוון</p>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {product.swatches.map((item, index) => (
@@ -168,7 +157,7 @@ function ProductPage() {
 
           {product.sizes?.length > 0 && (
             <div className="mt-7">
-              <p className="text-[10px] font-semibold tracking-[0.12em] text-muted-foreground">מידה</p>
+              <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground">מידה</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {product.sizes.map((item, index) => (
                   <button
@@ -177,7 +166,7 @@ function ProductPage() {
                     onClick={() => setSizeIndex(index)}
                     aria-pressed={sizeIndex === index}
                     className={cn(
-                      "border px-3.5 py-2 text-xs transition-colors",
+                      "border px-4 py-2.5 text-base transition-colors",
                       sizeIndex === index
                         ? "border-primary bg-primary text-primary-foreground"
                         : "border-border hover:border-primary"
@@ -214,9 +203,18 @@ function ProductPage() {
             <CtaButton onClick={() => addItem(product, { size, qty })} className="flex-1">
               הוספה לסל · {money(price * qty)}
             </CtaButton>
+            <button
+              type="button"
+              onClick={() => toggleWishlist(product.slug)}
+              aria-pressed={wished}
+              aria-label={wished ? "הסרה מהמועדפים" : "שמירה במועדפים"}
+              className="grid w-12 shrink-0 place-items-center border border-border transition-colors hover:border-foreground"
+            >
+              <Heart className={cn("h-5 w-5", wished && "fill-foreground text-foreground")} strokeWidth={1.5} />
+            </button>
           </div>
 
-          <div className="mt-5 grid gap-2 text-[11px] text-muted-foreground sm:grid-cols-2">
+          <div className="mt-5 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
             <p className="flex items-center gap-2">
               <Truck className="h-3.5 w-3.5" strokeWidth={1.75} />
               משלוח חינם מעל ₪299
@@ -229,11 +227,11 @@ function ProductPage() {
 
           <Accordion type="single" collapsible defaultValue="specs" className="mt-8 border-t border-border">
             <AccordionItem value="specs" className="border-border">
-              <AccordionTrigger className="py-4 text-xs font-semibold hover:no-underline">
+              <AccordionTrigger className="py-4 text-base font-semibold hover:no-underline">
                 מפרט טכני
               </AccordionTrigger>
               <AccordionContent className="pb-4">
-                <table className="w-full table-fixed text-sm">
+                <table className="w-full table-fixed text-base">
                   <tbody>
                     {specs.map((spec) => (
                       <tr key={spec.label} className="border-b border-border last:border-b-0">
@@ -253,18 +251,18 @@ function ProductPage() {
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="description" className="border-border">
-              <AccordionTrigger className="py-4 text-xs font-semibold hover:no-underline">
+              <AccordionTrigger className="py-4 text-base font-semibold hover:no-underline">
                 על המוצר
               </AccordionTrigger>
-              <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground">
+              <AccordionContent className="pb-4 text-base leading-relaxed text-muted-foreground">
                 {product.description}
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="shipping" className="border-b-0">
-              <AccordionTrigger className="py-4 text-xs font-semibold hover:no-underline">
+              <AccordionTrigger className="py-4 text-base font-semibold hover:no-underline">
                 משלוחים והחזרות
               </AccordionTrigger>
-              <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground">
+              <AccordionContent className="pb-4 text-base leading-relaxed text-muted-foreground">
                 הזמנות עד 14:00 נשלחות באותו יום עסקים. ניירות ובלוקים נשלחים מגובּנים ועטופים, וזכוכית עטופה בנפרד.
                 מוצר סגור ניתן להחזיר תוך 30 יום.
               </AccordionContent>
@@ -275,7 +273,7 @@ function ProductPage() {
 
       {related.length > 0 && (
         <section className="mx-auto w-full max-w-[1600px] border-t border-border px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
-          <h2 className="text-center font-display text-xl font-extrabold tracking-tight sm:text-2xl">למי שקנה את זה, הוסיף גם</h2>
+          <h2 className="text-center font-display text-2xl font-extrabold tracking-tight sm:text-3xl">למי שקנה את זה, הוסיף גם</h2>
           <div className="mt-7">
             <ProductGrid products={related} />
           </div>
