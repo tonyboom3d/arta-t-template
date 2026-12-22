@@ -65,12 +65,14 @@ export function ClubSection() {
       <div className="mx-auto grid w-full max-w-[1600px] items-center gap-9 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:px-12 lg:py-16">
         {/* טופס ההצטרפות — בצד ימין */}
         <div>
-          <h2 className="text-center font-display text-3xl font-extrabold tracking-tight text-destructive sm:text-4xl">
-            מועדון הלקוחות
-          </h2>
-
-          <div className="mt-7 rounded-lg border border-border bg-background p-6 sm:p-8">
-            <h3 className="font-display text-xl font-bold tracking-tight">הצטרפות למועדון</h3>
+          <div className="rounded-lg border border-border bg-background p-6 sm:p-8">
+            <h3 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+              הצטרפות למועדון הלקוחות
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              חברי המועדון מקבלים הטבות על צבעים, ניירות ומכחולים, הזמנות לאירועי סטודיו בחנות ועדכונים לפני
+              שכולם. ההרשמה בחינם ואורכת פחות מדקה.
+            </p>
 
             {status === "done" ? (
               <div className="mt-6 flex items-center gap-2.5 border border-border bg-secondary/40 px-4 py-4">
@@ -78,59 +80,61 @@ export function ClubSection() {
                 <p className="text-sm">נרשמתם למועדון. ההודעה הבאה כבר בדרך.</p>
               </div>
             ) : (
-              <form onSubmit={submit} className="mt-5 space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="club-first">שם פרטי</Label>
-                  <Input
-                    id="club-first"
-                    value={form.first_name}
-                    onChange={setField("first_name")}
-                    className="h-11 rounded-md border-border bg-background"
-                  />
-                </div>
+              <form onSubmit={submit} className="mt-6 space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="club-first">שם פרטי</Label>
+                    <Input
+                      id="club-first"
+                      value={form.first_name}
+                      onChange={setField("first_name")}
+                      className="h-11 rounded-md border-border bg-background"
+                    />
+                  </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="club-last">שם משפחה</Label>
-                  <Input
-                    id="club-last"
-                    value={form.last_name}
-                    onChange={setField("last_name")}
-                    className="h-11 rounded-md border-border bg-background"
-                  />
-                </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="club-last">שם משפחה</Label>
+                    <Input
+                      id="club-last"
+                      value={form.last_name}
+                      onChange={setField("last_name")}
+                      className="h-11 rounded-md border-border bg-background"
+                    />
+                  </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="club-phone">טלפון נייד</Label>
-                  <Input
-                    id="club-phone"
-                    type="tel"
-                    value={form.phone}
-                    onChange={setField("phone")}
-                    className="h-11 rounded-md border-border bg-background"
-                  />
-                </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="club-email">כתובת דוא״ל</Label>
+                    <Input
+                      id="club-email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={setField("email")}
+                      className="h-11 rounded-md border-border bg-background"
+                    />
+                  </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="club-email">כתובת דוא״ל</Label>
-                  <Input
-                    id="club-email"
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={setField("email")}
-                    className="h-11 rounded-md border-border bg-background"
-                  />
-                </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="club-phone">טלפון נייד</Label>
+                    <Input
+                      id="club-phone"
+                      type="tel"
+                      value={form.phone}
+                      onChange={setField("phone")}
+                      className="h-11 rounded-md border-border bg-background"
+                    />
+                  </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="club-birth">תאריך לידה</Label>
-                  <Input
-                    id="club-birth"
-                    type="date"
-                    value={form.birth_date}
-                    onChange={setField("birth_date")}
-                    className="h-11 rounded-md border-border bg-background"
-                  />
+                  <div className="space-y-2">
+                    <Label htmlFor="club-birth">תאריך לידה</Label>
+                    <Input
+                      id="club-birth"
+                      type="date"
+                      value={form.birth_date}
+                      onChange={setField("birth_date")}
+                      className="h-11 rounded-md border-border bg-background"
+                    />
+                  </div>
                 </div>
 
                 <div className="flex items-start gap-2.5 pt-1">

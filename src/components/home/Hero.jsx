@@ -62,7 +62,7 @@ export function Hero() {
 
   return (
     <section className="relative h-[68vh] min-h-[480px] max-h-[780px] w-full overflow-hidden bg-primary">
-      <AnimatePresence initial={false}>
+      <AnimatePresence>
         <motion.div
           key={slide.key}
           initial={{ opacity: 0, scale: 1.05 }}
