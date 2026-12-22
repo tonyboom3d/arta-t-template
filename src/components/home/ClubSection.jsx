@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import { CtaButton } from "@/components/ui/cta-button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { IMAGES } from "@/lib/images";
 
-// מועדון לקוחות — ההרשמה שומרת את הכתובת ב-NewsletterSignup.
+// מועדון לקוחות — ההרשמה שומרת את הפרטים ב-NewsletterSignup.
 const SLIDES = [
   { src: IMAGES.hero, alt: "עבודת סטודיו בצבעי שמן" },
   { src: IMAGES["brush-family-hero"], alt: "מכחולים מקולינסקי על השולחן" },
@@ -18,8 +21,12 @@ const SLIDES = [
 
 const SLIDE_MS = 4500;
 
+const EMPTY_FORM = { first_name: "", last_name: "", phone: "", email: "", birth_date: "" };
+
 export function ClubSection() {
-  const [email, setEmail] = useState("");
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [agreed, setAgreed] = useState(false);
+  const [marketing, setMarketing] = useState(false);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
   const [slide, setSlide] = useState(0);
@@ -29,64 +36,143 @@ export function ClubSection() {
     return () => clearTimeout(timer);
   }, [slide]);
 
+  const setField = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
+
   const submit = async (event) => {
     event.preventDefault();
-    if (!email.trim()) return;
+    if (!agreed) return;
     setStatus("sending");
     setError("");
     try {
-      await base44.entities.NewsletterSignup.create({ email: email.trim(), source: "club" });
+      await base44.entities.NewsletterSignup.create({
+        ...form,
+        email: form.email.trim(),
+        marketing_consent: marketing,
+        source: "club",
+      });
       setStatus("done");
-      setEmail("");
+      setForm(EMPTY_FORM);
+      setAgreed(false);
+      setMarketing(false);
     } catch {
       setStatus("error");
-      setError("לא הצלחנו לשמור את הכתובת. נסו שוב.");
+      setError("לא הצלחנו לשמור את הפרטים. נסו שוב.");
     }
   };
 
   return (
     <section id="club" className="scroll-mt-32 border-y border-border bg-secondary/50">
       <div className="mx-auto grid w-full max-w-[1600px] items-center gap-9 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:px-12 lg:py-16">
-        {/* טופס ההרשמה — בצד ימין */}
+        {/* טופס ההצטרפות — בצד ימין */}
         <div>
-          <p className="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground">מועדון לקוחות</p>
-          <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-            להצטרף למועדון ARTA
+          <h2 className="text-center font-display text-3xl font-extrabold tracking-tight text-destructive sm:text-4xl">
+            מועדון הלקוחות
           </h2>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            מייל אחד בחודש: הערת טכניקה, מוצר חדש ששווה להכיר, וההטבות של המועדון. בלי רעש.
-          </p>
 
-          <div className="mt-7 max-w-xl">
+          <div className="mt-7 rounded-lg border border-border bg-background p-6 sm:p-8">
+            <h3 className="font-display text-xl font-bold tracking-tight">הצטרפות למועדון</h3>
+
             {status === "done" ? (
-              <div className="flex items-center gap-2.5 border border-border bg-background px-4 py-4">
+              <div className="mt-6 flex items-center gap-2.5 border border-border bg-secondary/40 px-4 py-4">
                 <Check className="h-4 w-4 text-foreground" strokeWidth={2.5} />
                 <p className="text-sm">נרשמתם למועדון. ההודעה הבאה כבר בדרך.</p>
               </div>
             ) : (
-              <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row">
-                <Input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="name@studio.co.il"
-                  aria-label="כתובת אימייל"
-                  className="h-12 rounded-none border-border bg-background"
-                />
-                <CtaButton type="submit" disabled={status === "sending"} className="shrink-0">
+              <form onSubmit={submit} className="mt-5 space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="club-first">שם פרטי</Label>
+                  <Input
+                    id="club-first"
+                    value={form.first_name}
+                    onChange={setField("first_name")}
+                    className="h-11 rounded-md border-border bg-background"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="club-last">שם משפחה</Label>
+                  <Input
+                    id="club-last"
+                    value={form.last_name}
+                    onChange={setField("last_name")}
+                    className="h-11 rounded-md border-border bg-background"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="club-phone">טלפון נייד</Label>
+                  <Input
+                    id="club-phone"
+                    type="tel"
+                    value={form.phone}
+                    onChange={setField("phone")}
+                    className="h-11 rounded-md border-border bg-background"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="club-email">כתובת דוא״ל</Label>
+                  <Input
+                    id="club-email"
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={setField("email")}
+                    className="h-11 rounded-md border-border bg-background"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="club-birth">תאריך לידה</Label>
+                  <Input
+                    id="club-birth"
+                    type="date"
+                    value={form.birth_date}
+                    onChange={setField("birth_date")}
+                    className="h-11 rounded-md border-border bg-background"
+                  />
+                </div>
+
+                <div className="flex items-start gap-2.5 pt-1">
+                  <Checkbox
+                    id="club-terms"
+                    checked={agreed}
+                    onCheckedChange={(value) => setAgreed(value === true)}
+                    className="mt-1"
+                  />
+                  <Label htmlFor="club-terms" className="text-sm font-normal leading-relaxed text-muted-foreground">
+                    קראתי ואני מסכים/ה לתקנון מועדון הלקוחות של ארטא בע״מ, וקראתי את{" "}
+                    <Link to="/policies" className="text-destructive underline underline-offset-2">
+                      מדיניות פרטיות
+                    </Link>{" "}
+                    של החברה.
+                  </Label>
+                </div>
+
+                <div className="flex items-start gap-2.5">
+                  <Checkbox
+                    id="club-marketing"
+                    checked={marketing}
+                    onCheckedChange={(value) => setMarketing(value === true)}
+                    className="mt-1"
+                  />
+                  <Label htmlFor="club-marketing" className="text-sm font-normal leading-relaxed text-muted-foreground">
+                    אני מסכים/ה לקבל מארטא החדשה בע״מ דברי פרסומת, מבצעים, הטבות ועדכונים שיווקיים. ניתן לבטל את
+                    ההסכמה בכל עת. ההסכמה אינה תנאי להצטרפות.
+                  </Label>
+                </div>
+
+                <CtaButton type="submit" disabled={!agreed || status === "sending"} className="w-full">
                   {status === "sending" ? (
                     <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
                   ) : (
-                    "הצטרפות"
+                    "אני רוצה להצטרף למועדון"
                   )}
                 </CtaButton>
+
+                {error && <p className="text-sm text-destructive">{error}</p>}
               </form>
             )}
-            {error && <p className="mt-2 text-sm text-destructive">{error}</p>}
-            <p className="mt-3 text-[11px] text-muted-foreground">
-              ביטול בלחיצה אחת. אנחנו לא מעבירים את הכתובת לאף אחד.
-            </p>
           </div>
         </div>
 
