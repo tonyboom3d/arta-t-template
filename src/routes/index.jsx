@@ -3,13 +3,11 @@ import { Hero } from "@/components/home/Hero";
 import { SaleSection } from "@/components/home/SaleSection";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { NewAndBestsellers } from "@/components/home/NewAndBestsellers";
-import { SaleCategories } from "@/components/home/SaleCategories";
 import { BrandsStrip } from "@/components/home/BrandsStrip";
 import { BranchesSection } from "@/components/home/BranchesSection";
 import { ClubSection } from "@/components/home/ClubSection";
 import { JournalSection } from "@/components/home/JournalSection";
 import { ReviewsSection } from "@/components/home/ReviewsSection";
-import { CatalogCta } from "@/components/home/CatalogCta";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,7 +24,7 @@ export const Route = createFileRoute("/")({
 });
 
 // סדר הסקשנים בדף הבית, אחרי ההירו:
-// מבצעים · קטגוריות · מוצרים חדשים ורבי מכר · קטגוריות מבצעים · מותגים ·
+// מבצעים · קטגוריות · מוצרים חדשים ורבי מכר · מותגים ·
 // החנויות הפיזיות · מועדון לקוחות · מגזין · ביקורות לקוחות
 function HomePage() {
   return (
@@ -35,13 +33,11 @@ function HomePage() {
       <SaleSection />
       <CategoryGrid />
       <NewAndBestsellers />
-      <SaleCategories />
       <BrandsStrip />
       <BranchesSection />
       <ClubSection />
       <JournalSection />
       <ReviewsSection />
-      <CatalogCta />
     </>
   );
 }

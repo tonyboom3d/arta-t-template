@@ -9,7 +9,10 @@ export function CategoryGrid() {
   const { categories } = useCategories();
   const { products } = useProducts();
 
-  const ordered = [...categories].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+  // עד שתי שורות של ארבעה כרטיסיות.
+  const ordered = [...categories]
+    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+    .slice(0, 8);
 
   const countFor = (slug) => products.filter((product) => product.category === slug).length;
 
