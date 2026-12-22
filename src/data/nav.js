@@ -353,7 +353,6 @@ export const MEGA_GROUPS = [
 ];
 
 export const NAV_LINKS = [
-  { label: "טכניקות", to: "/", hash: "techniques" },
   { label: "מותגים", to: "/", hash: "brands" },
   { label: "מתנות וסטים", to: "/shop", search: { q: "סט" } },
   { label: "חדש", to: "/shop", search: { sort: "newest" } },

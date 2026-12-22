@@ -10,8 +10,6 @@ import { ClubSection } from "@/components/home/ClubSection";
 import { JournalSection } from "@/components/home/JournalSection";
 import { ReviewsSection } from "@/components/home/ReviewsSection";
 import { CatalogCta } from "@/components/home/CatalogCta";
-import { TechniqueSection } from "@/components/home/TechniqueSection";
-import { TrustBar } from "@/components/home/TrustBar";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,8 +42,6 @@ function HomePage() {
       <JournalSection />
       <ReviewsSection />
       <CatalogCta />
-      <TechniqueSection />
-      <TrustBar />
     </>
   );
 }
