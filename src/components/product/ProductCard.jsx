@@ -18,7 +18,7 @@ export function ProductCard({ product }) {
   const inCartNow = inCart(product.slug);
 
   return (
-    <article className="group flex flex-col">
+    <article className="group flex h-full flex-col">
       <div className="relative overflow-hidden bg-secondary">
         <Link to="/product/$slug" params={{ slug: product.slug }} className="block" aria-label={product.name}>
           <div className="aspect-square overflow-hidden">
@@ -78,13 +78,13 @@ export function ProductCard({ product }) {
         </button>
       </div>
 
-      <div className="flex items-start justify-between gap-3 pt-3.5">
+      <div className="flex flex-1 items-start justify-between gap-3 pt-3.5">
         <div className="min-w-0">
           <p className="text-[10px] tracking-[0.1em] text-muted-foreground">{product.brand}</p>
           <Link
             to="/product/$slug"
             params={{ slug: product.slug }}
-            className="mt-1 block text-sm font-medium leading-snug transition-colors hover:text-accent"
+            className="mt-1 line-clamp-2 block text-sm font-medium leading-snug transition-colors hover:text-accent"
           >
             {product.name}
           </Link>
