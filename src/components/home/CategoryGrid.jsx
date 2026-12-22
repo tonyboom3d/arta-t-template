@@ -47,15 +47,14 @@ export function CategoryGrid() {
                     />
                   )}
                 </div>
-                <h3 className="mt-3 font-display text-base font-bold tracking-tight transition-colors group-hover:text-accent">
-                  {category.name}
-                </h3>
-                <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                  {category.description}
-                </p>
-                <span className="mt-2 block text-[11px] tabular-nums text-muted-foreground">
-                  {countFor(category.slug)} פריטים
-                </span>
+                <div className="mt-3 flex items-baseline justify-between gap-2">
+                  <h3 className="truncate font-display text-base font-bold tracking-tight transition-colors group-hover:text-accent">
+                    {category.name}
+                  </h3>
+                  <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">
+                    {countFor(category.slug)} פריטים
+                  </span>
+                </div>
               </Link>
             );
           })}
