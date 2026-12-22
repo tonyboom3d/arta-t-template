@@ -25,7 +25,7 @@ export function SaleCategories() {
         </p>
       </div>
 
-      <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6">
+      <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-5 lg:gap-x-6">
         {withOffers.map((category) => {
           const image = imageFor(category.image_key);
           const offersCount = products.filter(

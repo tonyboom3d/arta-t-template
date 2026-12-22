@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -48,6 +48,12 @@ const itemVariants = {
 export function Hero() {
   const [index, setIndex] = useState(0);
   const slide = SLIDES[index];
+  // השקופית הראשונה מוצגת מיד, בלי אנימציית כניסה, כדי שהטקסט והכפתור יופיעו עוד לפני טעינת הדף.
+  const firstRender = useRef(true);
+
+  useEffect(() => {
+    firstRender.current = false;
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setIndex((value) => (value + 1) % SLIDES.length), SLIDE_MS);
@@ -79,7 +85,7 @@ export function Hero() {
             key={slide.key}
             className="max-w-2xl"
             variants={containerVariants}
-            initial="hidden"
+            initial={firstRender.current ? false : "hidden"}
             animate="visible"
             exit="exit"
           >
