@@ -24,7 +24,6 @@ const BROWSER_PREBUNDLE = [
 ];
 
 export default defineConfig({
-  base: "/arta-t-template/",
   optimizeDeps: { include: [...PREBUNDLE, ...BROWSER_PREBUNDLE] },
   environments: {
     ssr: {
