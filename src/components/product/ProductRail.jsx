@@ -47,42 +47,46 @@ export function ProductRail({
   if (!products.length) return null;
 
   return (
-    <section className={cn("mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12", spacing)}>
-      <div className="text-center">
+    <section className="w-full">
+      {/* פס שחור לכותרת בלבד — שאר הסקשן נשאר לבן. */}
+      <div className="bg-foreground px-5 py-5 text-center text-background sm:px-8 lg:py-6">
         <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h2>
-        {subtitle && <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground">{subtitle}</p>}
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-4">
-        <Link
-          to="/shop"
-          search={linkSearch}
-          className="group inline-flex items-center gap-1.5 text-[11px] font-semibold text-foreground hover:text-accent"
-        >
-          לכל המוצרים
-          <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" strokeWidth={2} />
-        </Link>
+      <div className={cn("mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12", spacing)}>
+        {subtitle && <p className="mx-auto max-w-lg text-center text-sm text-muted-foreground">{subtitle}</p>}
 
-        <div className="flex shrink-0 items-center gap-2">
-          <button type="button" onClick={() => go(-1)} disabled={edges.start} aria-label="המוצר הקודם" className={arrowClass}>
-            <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-          <button type="button" onClick={() => go(1)} disabled={edges.end} aria-label="המוצר הבא" className={arrowClass}>
-            <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-        </div>
-      </div>
+        <div className="mt-3 flex items-center justify-between gap-4">
+          <Link
+            to="/shop"
+            search={linkSearch}
+            className="group inline-flex items-center gap-1.5 text-[11px] font-semibold text-foreground hover:text-accent"
+          >
+            לכל המוצרים
+            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" strokeWidth={2} />
+          </Link>
 
-      <div
-        ref={listRef}
-        onScroll={sync}
-        className="no-scrollbar mt-7 flex gap-5 overflow-x-auto scroll-smooth"
-      >
-        {products.map((product) => (
-          <div key={product.slug} className="w-[46%] shrink-0 sm:w-[31%] lg:w-[22.5%]">
-            <ProductCard product={product} />
+          <div className="flex shrink-0 items-center gap-2">
+            <button type="button" onClick={() => go(-1)} disabled={edges.start} aria-label="המוצר הקודם" className={arrowClass}>
+              <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+            <button type="button" onClick={() => go(1)} disabled={edges.end} aria-label="המוצר הבא" className={arrowClass}>
+              <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
+            </button>
           </div>
-        ))}
+        </div>
+
+        <div
+          ref={listRef}
+          onScroll={sync}
+          className="no-scrollbar mt-7 flex gap-5 overflow-x-auto scroll-smooth"
+        >
+          {products.map((product) => (
+            <div key={product.slug} className="w-[46%] shrink-0 sm:w-[31%] lg:w-[22.5%]">
+              <ProductCard product={product} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

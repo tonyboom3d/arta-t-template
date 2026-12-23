@@ -41,25 +41,27 @@ export function FamilyVariantRow({ product }) {
   return (
     <>
       {/* מסך רחב — שורה בטבלה */}
-      <div className="hidden items-center gap-4 border-b border-border py-4 lg:grid lg:grid-cols-[76px_minmax(0,2fr)_minmax(0,0.8fr)_minmax(0,0.6fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_auto]">
-        <Link to="/product/$slug" params={{ slug: product.slug }} className="block aspect-square overflow-hidden bg-secondary">
-          {image ? (
-            <Image src={image} alt={product.name} className="h-full w-full object-cover" />
-          ) : (
-            <span className="grid h-full w-full place-items-center text-[10px] text-muted-foreground">{product.brand}</span>
-          )}
-        </Link>
-
-        <div className="min-w-0">
-          <p className="text-[10px] tracking-[0.1em] text-muted-foreground">{product.variant.code}</p>
-          <Link
-            to="/product/$slug"
-            params={{ slug: product.slug }}
-            className="mt-1 block text-sm font-medium leading-snug transition-colors hover:text-accent"
-          >
-            {product.name}
+      <div className="hidden items-center gap-4 border-b border-border py-4 lg:grid lg:grid-cols-[minmax(0,2.6fr)_minmax(0,0.8fr)_minmax(0,0.6fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_auto]">
+        <div className="flex min-w-0 items-center gap-4">
+          <Link to="/product/$slug" params={{ slug: product.slug }} className="block h-16 w-16 shrink-0 overflow-hidden bg-secondary">
+            {image ? (
+              <Image src={image} alt={product.name} className="h-full w-full object-cover" />
+            ) : (
+              <span className="grid h-full w-full place-items-center text-[10px] text-muted-foreground">{product.brand}</span>
+            )}
           </Link>
-          <RatingStars rating={product.rating} count={product.review_count} size={11} className="mt-1.5" />
+
+          <div className="min-w-0">
+            <p className="text-[10px] tracking-[0.1em] text-muted-foreground">{product.variant.code}</p>
+            <Link
+              to="/product/$slug"
+              params={{ slug: product.slug }}
+              className="mt-1 block text-sm font-medium leading-snug transition-colors hover:text-accent"
+            >
+              {product.name}
+            </Link>
+            <RatingStars rating={product.rating} count={product.review_count} size={11} className="mt-1.5" />
+          </div>
         </div>
 
         <span className="text-[13px]">{product.variant.shape_label}</span>
