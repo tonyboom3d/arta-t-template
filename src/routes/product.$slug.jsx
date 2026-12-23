@@ -264,9 +264,11 @@ function ProductPage() {
       </div>
 
       {related.length > 0 && (
-        <section className="mx-auto w-full max-w-[1600px] border-t border-border px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
-          <h2 className="text-center font-display text-2xl font-extrabold tracking-tight sm:text-3xl">למי שקנה את זה, הוסיף גם</h2>
-          <div className="mt-7">
+        <section className="w-full bg-foreground px-5 py-12 text-background sm:px-8 lg:px-12 lg:py-14">
+          <h2 className="text-center font-display text-2xl font-extrabold tracking-tight text-background sm:text-3xl">
+            אולי יעניין אותך גם
+          </h2>
+          <div className="mx-auto mt-7 w-full max-w-[1600px]">
             <ProductGrid products={related} />
           </div>
         </section>
