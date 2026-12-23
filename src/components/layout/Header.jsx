@@ -7,6 +7,9 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
@@ -163,16 +166,41 @@ export function Header() {
                     {moreSections.map((section, index) => (
                       <Fragment key={section.label}>
                         {index > 0 && <DropdownMenuSeparator />}
-                        <DropdownMenuLabel className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                          {section.label}
-                        </DropdownMenuLabel>
-                        {section.links.map((link) => (
-                          <DropdownMenuItem key={link.label} asChild>
-                            <Link to={link.to || "/shop"} hash={link.hash} search={link.search}>
-                              {link.label}
-                            </Link>
-                          </DropdownMenuItem>
-                        ))}
+                        {section.submenu ? (
+                          <DropdownMenuSub>
+                            <DropdownMenuSubTrigger className="flex w-full cursor-default select-none items-center justify-between rounded-sm px-2 py-1.5 text-sm font-semibold outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent">
+                              {section.label}
+                            </DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent
+                              dir="rtl"
+                              sideOffset={4}
+                              onMouseEnter={openMore}
+                              onMouseLeave={closeMore}
+                              className="z-50 max-h-[70vh] w-56 overflow-y-auto rounded-md border bg-popover p-1 text-right text-popover-foreground shadow-md"
+                            >
+                              {section.links.map((link) => (
+                                <DropdownMenuItem key={link.label} asChild>
+                                  <Link to={link.to || "/shop"} hash={link.hash} search={link.search}>
+                                    {link.label}
+                                  </Link>
+                                </DropdownMenuItem>
+                              ))}
+                            </DropdownMenuSubContent>
+                          </DropdownMenuSub>
+                        ) : (
+                          <>
+                            <DropdownMenuLabel className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                              {section.label}
+                            </DropdownMenuLabel>
+                            {section.links.map((link) => (
+                              <DropdownMenuItem key={link.label} asChild>
+                                <Link to={link.to || "/shop"} hash={link.hash} search={link.search}>
+                                  {link.label}
+                                </Link>
+                              </DropdownMenuItem>
+                            ))}
+                          </>
+                        )}
                       </Fragment>
                     ))}
                   </DropdownMenuContent>
@@ -190,7 +218,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="hidden h-11 w-48 shrink-0 items-center gap-2 border border-border bg-secondary/60 px-3.5 text-right text-base text-muted-foreground transition-colors hover:border-primary hover:bg-background md:flex lg:w-60"
+            className="hidden h-11 w-40 shrink-0 items-center gap-2 border border-border bg-secondary/60 px-3.5 text-right text-base text-muted-foreground transition-colors hover:border-primary hover:bg-background md:flex lg:w-48"
           >
             <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span className="truncate">חיפוש צבע, מותג או נייר</span>

@@ -27,9 +27,13 @@ export function MegaMenu({ group }) {
                     <Link
                       to={link.to || "/shop"}
                       search={link.search}
-                      className="block text-base text-foreground/85 transition-colors hover:text-accent"
+                      className="group/link relative inline-block text-base text-foreground/85 transition-colors hover:text-accent"
                     >
                       {link.label}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-[2px] origin-right scale-x-0 bg-current transition-transform duration-300 ease-out group-hover/link:scale-x-100"
+                      />
                     </Link>
                   </li>
                 ))}

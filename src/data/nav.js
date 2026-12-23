@@ -255,6 +255,7 @@ export const MORE_SECTIONS = [
   },
   {
     label: "מותגים",
+    submenu: true,
     links: [
       { label: "Winsor & Newton", search: { brand: "Winsor & Newton" } },
       { label: "Schmincke", search: { brand: "Schmincke" } },
