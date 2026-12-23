@@ -30,25 +30,14 @@ export function FamilyPurchasePanel({ family, products }) {
 
   return (
     <div>
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground">
-            {family.brand} · {family.eyebrow}
-          </p>
-          <h1 className="mt-2 font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
-            {family.name}
-          </h1>
-          <p className="mt-1.5 text-[11px] text-muted-foreground">{family.series_line}</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => toggleWishlist(active.slug)}
-          aria-pressed={wished}
-          aria-label={wished ? "הסרה מהמועדפים" : "שמירה במועדפים"}
-          className="mt-1 grid h-10 w-10 shrink-0 place-items-center border border-border transition-colors hover:border-accent hover:text-accent"
-        >
-          <Heart className={cn("h-4 w-4", wished && "fill-accent text-accent")} strokeWidth={1.5} />
-        </button>
+      <div>
+        <p className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground">
+          {family.brand} · {family.eyebrow}
+        </p>
+        <h1 className="mt-2 font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+          {family.name}
+        </h1>
+        <p className="mt-1.5 text-[11px] text-muted-foreground">{family.series_line}</p>
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -153,6 +142,15 @@ export function FamilyPurchasePanel({ family, products }) {
         >
           הוספה לסל · {money(active.price * qty)}
         </CtaButton>
+        <button
+          type="button"
+          onClick={() => toggleWishlist(active.slug)}
+          aria-pressed={wished}
+          aria-label={wished ? "הסרה מהמועדפים" : "שמירה במועדפים"}
+          className="grid h-12 w-12 shrink-0 place-items-center border border-border transition-colors hover:border-accent hover:text-accent"
+        >
+          <Heart className={cn("h-4 w-4", wished && "fill-accent text-accent")} strokeWidth={1.5} />
+        </button>
       </div>
 
       <div className="mt-5 grid gap-2 text-[11px] text-muted-foreground sm:grid-cols-2">
