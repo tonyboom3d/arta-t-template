@@ -30,17 +30,15 @@ export function NewAndBestsellers() {
   }, [products, tab]);
 
   return (
-    <section className="bg-background">
-      {/* פס שחור לכותרת בלבד — שאר הסקשן נשאר לבן. */}
-      <div className="bg-foreground px-5 py-5 text-center text-background sm:px-8 lg:py-6">
-        <p className="text-[11px] font-semibold tracking-[0.2em] text-background/60">בחירת הסטודיו</p>
-        <h2 className="mt-1.5 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-          מוצרים חדשים ורבי מכר
-        </h2>
-      </div>
-
-      <div className="mx-auto w-full max-w-[1600px] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
-        <div className="flex justify-center">
+    <section className="dark bg-background text-foreground">
+      <div className="mx-auto w-full max-w-[1600px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+        <div className="text-center">
+          <p className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground">בחירת הסטודיו</p>
+          <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+            מוצרים חדשים ורבי מכר
+          </h2>
+        </div>
+        <div className="mt-8 flex justify-center">
           <div role="tablist" aria-label="סינון מוצרים" className="inline-flex border border-border">
             {TABS.map((item) => {
               const active = item.key === tab;
