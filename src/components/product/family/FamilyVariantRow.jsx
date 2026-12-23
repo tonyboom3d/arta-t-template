@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Check, Plus } from "lucide-react";
+import { Check, Heart, Plus } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { RatingStars } from "@/components/product/RatingStars";
 import { imageFor } from "@/lib/images";
@@ -10,11 +10,12 @@ import { cn } from "@/lib/utils";
 
 // שורת וריאציה בטבלת הסדרה — מוצר אמיתי שאפשר להוסיף לסל
 export function FamilyVariantRow({ product }) {
-  const { addItem, inCart } = useStore();
+  const { addItem, inCart, toggleWishlist, isWished } = useStore();
   const [justAdded, setJustAdded] = useState(false);
   const image = imageFor(product.image_key);
   const onSale = product.compare_at_price && product.compare_at_price > product.price;
   const added = justAdded || inCart(product.slug);
+  const wished = isWished(product.slug);
 
   const handleAdd = () => {
     addItem(product, { size: { label: product.variant.size, price: product.price }, qty: 1 });
@@ -38,10 +39,32 @@ export function FamilyVariantRow({ product }) {
     </button>
   );
 
+  const wishButton = (
+    <button
+      type="button"
+      onClick={() => toggleWishlist(product.slug)}
+      aria-label={wished ? `הסרת ${product.name} מהמועדפים` : `שמירת ${product.name} במועדפים`}
+      aria-pressed={wished}
+      className={cn(
+        "grid h-10 w-10 shrink-0 place-items-center border transition-colors",
+        wished ? "border-accent text-accent" : "border-border text-foreground hover:border-accent hover:text-accent"
+      )}
+    >
+      <Heart className={cn("h-4 w-4", wished && "fill-accent")} strokeWidth={1.75} />
+    </button>
+  );
+
+  const rowActions = (
+    <div className="flex shrink-0 items-center gap-2">
+      {addButton}
+      {wishButton}
+    </div>
+  );
+
   return (
     <>
       {/* מסך רחב — שורה בטבלה */}
-      <div className="hidden items-center gap-4 border-b border-border py-4 lg:grid lg:grid-cols-[minmax(0,2.6fr)_minmax(0,0.8fr)_minmax(0,0.6fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_auto]">
+      <div className="hidden items-center gap-4 border-b border-border py-4 lg:grid lg:grid-cols-[minmax(0,2.6fr)_auto_minmax(0,0.8fr)_minmax(0,0.6fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,0.9fr)]">
         <div className="flex min-w-0 items-center gap-4">
           <Link to="/product/$slug" params={{ slug: product.slug }} className="block h-16 w-16 shrink-0 overflow-hidden bg-secondary">
             {image ? (
@@ -64,6 +87,8 @@ export function FamilyVariantRow({ product }) {
           </div>
         </div>
 
+        {rowActions}
+
         <span className="text-[13px]">{product.variant.shape_label}</span>
         <span className="text-[13px] tabular-nums">{product.variant.series}</span>
         <span className="text-[13px] tabular-nums">{product.variant.size}</span>
@@ -73,8 +98,6 @@ export function FamilyVariantRow({ product }) {
           <span className="text-sm font-semibold">{money(product.price)}</span>
           {onSale && <span className="text-xs text-muted-foreground line-through">{money(product.compare_at_price)}</span>}
         </div>
-
-        {addButton}
       </div>
 
       {/* מסך צר — כרטיס */}
@@ -101,7 +124,7 @@ export function FamilyVariantRow({ product }) {
           </div>
         </div>
 
-        {addButton}
+        {rowActions}
       </div>
     </>
   );

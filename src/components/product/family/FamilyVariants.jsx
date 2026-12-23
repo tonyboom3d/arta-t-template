@@ -84,12 +84,12 @@ export function FamilyVariants({ family, products }) {
         </div>
 
         <div className="mt-6 border-t border-border">
-          <div className="hidden items-center gap-4 border-b border-border py-3 text-[10px] font-semibold tracking-[0.1em] text-muted-foreground lg:grid lg:grid-cols-[minmax(0,2.6fr)_minmax(0,0.8fr)_minmax(0,0.6fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_auto]">
+          <div className="hidden items-center gap-4 border-b border-border py-3 text-[10px] font-semibold tracking-[0.1em] text-muted-foreground lg:grid lg:grid-cols-[minmax(0,2.6fr)_auto_minmax(0,0.8fr)_minmax(0,0.6fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,0.9fr)]">
             <span>מכחול</span>
+            <span />
             {HEADER_CELLS.map((cell) => (
               <span key={cell}>{cell}</span>
             ))}
-            <span className="w-10" />
           </div>
 
           {rows.length === 0 ? (
