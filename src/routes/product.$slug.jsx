@@ -7,6 +7,7 @@ import { CtaButton } from "@/components/ui/cta-button";
 import { Image } from "@/components/ui/image";
 import { RatingStars } from "@/components/product/RatingStars";
 import { ProductGrid } from "@/components/product/ProductGrid";
+import { StockAlertForm } from "@/components/product/StockAlertForm";
 import { imageFor } from "@/lib/images";
 import { money } from "@/lib/format";
 import { useStore } from "@/lib/store";
@@ -213,6 +214,8 @@ function ProductPage() {
               <Heart className={cn("h-5 w-5", wished && "fill-foreground text-foreground")} strokeWidth={1.5} />
             </button>
           </div>
+
+          {!product.in_stock && <StockAlertForm product={product} />}
 
           <Accordion type="single" collapsible className="mt-8 border-t border-border">
             <AccordionItem value="specs" className="border-border">
