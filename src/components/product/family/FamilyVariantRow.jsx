@@ -64,7 +64,7 @@ export function FamilyVariantRow({ product }) {
   return (
     <>
       {/* מסך רחב — שורה בטבלה */}
-      <div className="hidden items-center gap-4 border-b border-border py-4 lg:grid lg:grid-cols-[minmax(0,2.6fr)_auto_minmax(0,0.8fr)_minmax(0,0.6fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,0.9fr)]">
+      <div className="hidden items-center gap-4 border-b border-border py-4 lg:grid lg:grid-cols-[minmax(0,2.6fr)_minmax(0,0.8fr)_minmax(0,0.6fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,0.9fr)]">
         <div className="flex min-w-0 items-center gap-4">
           <Link to="/product/$slug" params={{ slug: product.slug }} className="block h-16 w-16 shrink-0 overflow-hidden bg-secondary">
             {image ?
@@ -85,9 +85,9 @@ export function FamilyVariantRow({ product }) {
             </Link>
             <RatingStars rating={product.rating} count={product.review_count} size={11} className="mt-1.5" />
           </div>
-        </div>
 
-        {rowActions}
+          {addButton}
+        </div>
 
         <span className="text-[13px]">{product.variant.shape_label}</span>
         <span className="text-[13px] tabular-nums">{product.variant.series}</span>
