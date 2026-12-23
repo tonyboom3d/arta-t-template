@@ -66,13 +66,7 @@ export function NewAndBestsellers() {
 
         <div className="mt-9 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {shown.map((product) => (
-            <div
-              key={product.slug}
-              className={cn(
-                "p-4 pb-5",
-                tab === "newest" ? "surface-light bg-background text-foreground" : "bg-card"
-              )}
-            >
+            <div key={product.slug} className="surface-light bg-background p-4 pb-5 text-foreground">
               <ProductCard product={product} />
             </div>
           ))}
