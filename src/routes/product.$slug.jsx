@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, Heart, Minus, Plus, ShieldCheck, Truck } from "lucide-react";
+import { Check, Heart, Minus, Plus } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { CtaButton } from "@/components/ui/cta-button";
@@ -125,10 +125,10 @@ function ProductPage() {
 
           {product.swatches?.length > 0 && (
             <div className="mt-7">
-              <div className="flex items-baseline justify-between gap-3">
-                <p className="text-base font-semibold">{swatch?.name}</p>
-                <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground">גוון</p>
-              </div>
+              <p className="flex items-baseline gap-2">
+                <span className="text-xs font-semibold tracking-[0.12em] text-muted-foreground">גוון:</span>
+                <span className="text-base font-semibold">{swatch?.name}</span>
+              </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {product.swatches.map((item, index) => (
                   <button
@@ -214,17 +214,6 @@ function ProductPage() {
             </button>
           </div>
 
-          <div className="mt-5 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
-            <p className="flex items-center gap-2">
-              <Truck className="h-3.5 w-3.5" strokeWidth={1.75} />
-              משלוח חינם מעל ₪299
-            </p>
-            <p className="flex items-center gap-2">
-              <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
-              החזרה תוך 30 יום על מוצר סגור
-            </p>
-          </div>
-
           <Accordion type="single" collapsible defaultValue="specs" className="mt-8 border-t border-border">
             <AccordionItem value="specs" className="border-border">
               <AccordionTrigger className="py-4 text-base font-semibold hover:no-underline">
@@ -263,8 +252,8 @@ function ProductPage() {
                 משלוחים והחזרות
               </AccordionTrigger>
               <AccordionContent className="pb-4 text-base leading-relaxed text-muted-foreground">
-                הזמנות עד 14:00 נשלחות באותו יום עסקים. ניירות ובלוקים נשלחים מגובּנים ועטופים, וזכוכית עטופה בנפרד.
-                מוצר סגור ניתן להחזיר תוך 30 יום.
+                משלוח חינם מעל ₪299. הזמנות עד 14:00 נשלחות באותו יום עסקים. ניירות ובלוקים נשלחים מגובּנים
+                ועטופים, וזכוכית עטופה בנפרד. מוצר סגור ניתן להחזיר תוך 30 יום.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
