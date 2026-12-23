@@ -137,6 +137,27 @@
     font-size: 0.6875rem;
     line-height: 1;
   }
+
+  /* משטח בהיר בתוך אזור כהה: מחזיר את צבעי המותג הבהירים לכרטיס בודד. */
+  .surface-light {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 6.7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 6.7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 6.7%;
+    --primary: 0 0% 6.7%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96.5%;
+    --secondary-foreground: 0 0% 6.7%;
+    --muted: 0 0% 96.5%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 0% 6.7%;
+    --accent-foreground: 0 0% 100%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 6.7%;
+  }
 }
 
 @keyframes arta-timer {
