@@ -214,7 +214,7 @@ function ProductPage() {
             </button>
           </div>
 
-          <Accordion type="single" collapsible defaultValue="specs" className="mt-8 border-t border-border">
+          <Accordion type="single" collapsible className="mt-8 border-t border-border">
             <AccordionItem value="specs" className="border-border">
               <AccordionTrigger className="py-4 text-base font-semibold hover:no-underline">
                 מפרט טכני
