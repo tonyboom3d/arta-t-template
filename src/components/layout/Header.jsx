@@ -70,14 +70,25 @@ export function Header() {
     : null;
   const moreSections = availableSections(MORE_SECTIONS, products);
 
-  // הפריט הנבחר בתפריט — אותה קטגוריה שנבחרה בקטלוג
+  // הפריט הנבחר בתפריט — הקטגוריה שנבחרה, או קישור שנבחר מתוך המגה־תפריט שלה
   const location = useLocation();
-  const isGroupActive = (group) => {
-    if (location.pathname !== "/shop") return false;
-    const keys = Object.keys(group.search || {});
+  const searchMatches = (target) => {
+    const keys = Object.keys(target || {});
     if (!keys.length) return false;
-    return keys.every((key) => String(location.search?.[key] ?? "") === String(group.search[key]));
+    return keys.every((key) => String(location.search?.[key] ?? "") === String(target[key]));
   };
+  const activeGroupLabel = (() => {
+    if (location.pathname !== "/shop") return null;
+    const own = ROW_GROUPS.find((group) => searchMatches(group.search));
+    if (own) return own.label;
+    const fromLink = ROW_GROUPS.find((group) =>
+      (group.columns || []).some((column) =>
+        (column.links || []).some((link) => searchMatches(link.search))
+      )
+    );
+    return fromLink ? fromLink.label : null;
+  })();
+  const isGroupActive = (group) => group.label === activeGroupLabel;
 
   return (
     <header className="sticky top-0 z-40 bg-background">
