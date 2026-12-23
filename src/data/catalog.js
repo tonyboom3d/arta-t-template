@@ -2,21 +2,23 @@
 
 import { FAMILY_PRODUCTS } from "./families";
 import { GOLDEN_PRODUCT } from "./golden";
+import { getCategory, taxonomyFor } from "./taxonomy";
 
+// תתי־הקטגוריות שמוצגות בחנות (העץ המלא יושב ב-taxonomy.js).
 export const CATEGORIES = [
   {
     name: "צבעי שמן",
-    slug: "oil-paint",
-    group: "צבע",
+    slug: "oil-paints",
+    parent: "paints",
     image_key: "category-oil",
     description: "צבע חמאתי שמתייבש לאט, נטחן בשמן פשתן לערבוב ולשכבת אימפסטו.",
     featured: true,
     sort_order: 1,
   },
   {
-    name: "אקריליק",
-    slug: "acrylics",
-    group: "צבע",
+    name: "צבעי אקריליק",
+    slug: "acrylic-paints",
+    parent: "paints",
     image_key: "category-acrylic",
     description: "פיגמנט כבד שמחזיק סימן סכין ומתייבש לסרט עמיד.",
     featured: true,
@@ -24,84 +26,102 @@ export const CATEGORIES = [
   },
   {
     name: "צבעי מים",
-    slug: "watercolours",
-    group: "צבע",
+    slug: "watercolors",
+    parent: "paints",
     image_key: "category-watercolour",
     description: "צבע שקוף שאפשר להרטיב מחדש, עם גרנולציה מפיגמנט בודד.",
     featured: true,
     sort_order: 3,
   },
   {
-    name: "גואש",
+    name: "צבעי גואש",
     slug: "gouache",
-    group: "צבע",
+    parent: "paints",
     image_key: "category-gouache",
     description: "צבע אטום ומאט לאיור, לעיצוב ולסקיצות סטודיו.",
     featured: false,
     sort_order: 4,
   },
   {
-    name: "פסטל",
+    name: "צבעי פסטל",
     slug: "pastels",
-    group: "צבע",
+    parent: "drawing",
     image_key: "category-pastels",
     description: "מקלות פיגמנט רכים לרישום יבש ישיר ולשכבות קטיפתיות.",
     featured: false,
     sort_order: 5,
   },
   {
-    name: "ניירות ובלוקים",
-    slug: "paper-surfaces",
-    group: "משטחים",
+    name: "בלוקי נייר",
+    slug: "paper-pads",
+    parent: "surfaces",
     image_key: "category-paper",
-    description: "300 גר' ומעלה, עם סי징 שמחזיק שכבות רטובות חוזרות.",
+    description: "300 גר' ומעלה, עם סיzing שמחזיק שכבות רטובות חוזרות.",
     featured: true,
     sort_order: 6,
   },
   {
     name: "מכחולים",
     slug: "brushes",
-    group: "מכחולים וכלים",
+    parent: "brushes-tools",
     image_key: "category-brushes",
     description: "עגולים מקולינסקי ושטוחים סינתטיים עם קפיציות, חוד ודיוק.",
     featured: true,
     sort_order: 7,
   },
   {
-    name: "רישום ואיור",
-    slug: "drawing-markers",
-    group: "רישום",
+    name: "עפרונות צבעוניים",
+    slug: "colored-pencils",
+    parent: "drawing",
     image_key: "category-drawing",
-    description: "עפרונות, פחם ודיו שנבחרו לאיכות הקו ולעמידות לאור.",
+    description: "עפרונות עם דירוג עמידות לאור אמיתי, לקו ולשכבות.",
     featured: true,
     sort_order: 8,
   },
   {
-    name: "ציוד סטודיו",
-    slug: "studio-supplies",
-    group: "סטודיו",
-    image_key: null,
-    description: "יסודות, פריימרים וכלי עבודה שקובעים איך המשטח יתנהג.",
+    name: "פחם",
+    slug: "charcoal",
+    parent: "drawing",
+    image_key: "p-charcoal-set",
+    description: "פחם לרישום ישיר ולשכבות כהות שנמחקות בקלות.",
     featured: false,
     sort_order: 9,
   },
   {
-    name: "קנווסים",
-    slug: "canvas",
-    group: "משטחים",
+    name: "קנווסים מתוחים",
+    slug: "stretched-canvas",
+    parent: "surfaces",
     image_key: "p-canvas",
     description: "כותנה מתוחה על מסגרת עץ, מוכנה לשמן ולאקריליק בלי הכנה נוספת.",
     featured: false,
     sort_order: 10,
   },
   {
-    name: "הדפס ולינולאום",
-    slug: "printmaking",
-    group: "הדפס",
-    image_key: "p-lino-set",
-    description: "כלי גילוף, לוחות ודיו להדפס ידני בבית ובסטודיו.",
+    name: "ג'סו",
+    slug: "gesso",
+    parent: "materials",
+    image_key: "p-gesso",
+    description: "יסוד שקובע איך המשטח יחזיק את השכבה הראשונה.",
     featured: false,
     sort_order: 11,
+  },
+  {
+    name: "חיתוך וגזירה",
+    slug: "cutting",
+    parent: "studio",
+    image_key: "p-lino-set",
+    description: "כלי חיתוך וגילוף להדפס ידני ולעבודה בסטודיו.",
+    featured: false,
+    sort_order: 12,
+  },
+  {
+    name: "כלי קליגרפיה",
+    slug: "calligraphy",
+    parent: "drawing",
+    image_key: "p-calligraphy-ink",
+    description: "דיו, ציפורניים וידיות אחיזה ללחץ ולקצב.",
+    featured: false,
+    sort_order: 13,
   },
 ];
 
@@ -847,7 +867,18 @@ const BASE_PRODUCTS = [
   },
 ];
 
-export const PRODUCTS = [...BASE_PRODUCTS, ...FAMILY_PRODUCTS, GOLDEN_PRODUCT];
+// כל מוצר מקבל קטגוריה ראשית אחת מהעץ ואת המאפיינים שלו (טכניקה, מותג, סדרה, רמה...).
+const withTaxonomy = (product) => {
+  const { category, attributes } = taxonomyFor(product);
+  return {
+    ...product,
+    category,
+    category_name: getCategory(category)?.name || product.category_name,
+    attributes,
+  };
+};
+
+export const PRODUCTS = [...BASE_PRODUCTS, ...FAMILY_PRODUCTS, GOLDEN_PRODUCT].map(withTaxonomy);
 
 export const JOURNAL = [
   {

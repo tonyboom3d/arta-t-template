@@ -6,12 +6,12 @@ import { LOGO_URL } from "@/lib/images";
 import { useStore } from "@/lib/store";
 
 const SHOP_LINKS = [
-  { label: "צבעים לאומנות", search: { type: "paint" } },
-  { label: "רישום", search: { category: "drawing-markers" } },
-  { label: "ניירות ובלוקים", search: { category: "paper-surfaces" } },
-  { label: "קנווסים", search: { type: "canvas" } },
-  { label: "מכחולים", search: { type: "brush" } },
-  { label: "מתנות וסטים", search: { q: "סט" } },
+  { label: "צבעים", search: { category: "paints" } },
+  { label: "רישום וטושים", search: { category: "drawing" } },
+  { label: "מכחולים וכלי ציור", search: { category: "brushes-tools" } },
+  { label: "קנווסים וניירות", search: { category: "surfaces" } },
+  { label: "חומרי עזר ודבקים", search: { category: "materials" } },
+  { label: "מתנות וערכות", search: { category: "gifts" } },
 ];
 
 const HELP_LINKS = [

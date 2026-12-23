@@ -1,35 +1,89 @@
-import { Check } from "lucide-react";
-import { BRAND_OPTIONS, LEVELS, LEVEL_LABELS, MEDIUMS, MEDIUM_LABELS, PRICE_BANDS } from "@/data/catalog";
+import { Link } from "@tanstack/react-router";
+import { PRICE_BANDS } from "@/data/catalog";
+import {
+  CATEGORY_FILTERS,
+  FILTER_LABELS,
+  LEVELS,
+  PACKAGING,
+  PARENT_CATEGORIES,
+  TECHNIQUES,
+  filterValuesFor,
+  getCategory,
+  parentOf,
+  subtreeOf,
+} from "@/data/taxonomy";
+import { Facet, Group, Option } from "@/components/shop/FilterGroup";
 
-function Group({ title, children }) {
-  return (
-    <div className="border-b border-border py-5 first:pt-0 last:border-b-0">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{title}</p>
-      <div className="mt-3 space-y-2.5">{children}</div>
-    </div>
+const split = (value) => (value ? String(value).split(",").filter(Boolean) : []);
+
+export function FilterSidebar({ search, products, toggleValue, update, onClear }) {
+  const selected = getCategory(search.category);
+  const isOn = (key, value) => split(search[key]).includes(value);
+
+  // המוצרים בהיקף הקטגוריה הנוכחית — מהם נגזרים המונים שליד כל ערך.
+  const scope = products.filter((product) => {
+    if (!selected) return true;
+    if (!selected.parent) return parentOf(product.category)?.slug === selected.slug;
+    return product.category === selected.slug;
+  });
+
+  const countsFor = (key, list = scope) => {
+    const counts = {};
+    list.forEach((product) => {
+      const value = product.attributes?.[key];
+      const values = Array.isArray(value) ? value : value ? [value] : [];
+      values.forEach((item) => {
+        counts[item] = (counts[item] || 0) + 1;
+      });
+    });
+    return counts;
+  };
+
+  const orderedValues = (key, counts) => {
+    const present = Object.keys(counts);
+    const canonical =
+      key === "technique"
+        ? TECHNIQUES
+        : key === "level"
+          ? LEVELS
+          : key === "packaging"
+            ? PACKAGING
+            : filterValuesFor(key, selected?.slug || "");
+    const known = canonical.filter((value) => present.includes(value));
+    const rest = present.filter((value) => !known.includes(value)).sort((a, b) => a.localeCompare(b, "he"));
+    return [...known, ...rest];
+  };
+
+  const categoryLinks = selected ? subtreeOf(selected.slug) : PARENT_CATEGORIES;
+  const categoryCount = (slug) => {
+    const node = getCategory(slug);
+    if (!node) return 0;
+    if (!node.parent) return products.filter((product) => parentOf(product.category)?.slug === slug).length;
+    return products.filter((product) => product.category === slug).length;
+  };
+
+  const categoryFilters = selected?.parent ? CATEGORY_FILTERS[selected.slug] || [] : [];
+  const brandCounts = countsFor("brand");
+  const brands = split(search.brand);
+  const seriesCounts = countsFor(
+    "series",
+    brands.length ? scope.filter((product) => brands.includes(product.attributes?.brand)) : []
   );
-}
-
-function Option({ label, checked, onChange }) {
-  return (
-    <label className="flex cursor-pointer items-center gap-2.5 text-sm text-foreground">
-      <span
-        className={`grid h-3.5 w-3.5 shrink-0 place-items-center border transition-colors ${
-          checked ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"
-        }`}
-        aria-hidden="true"
-      >
-        {checked && <Check className="h-2.5 w-2.5" strokeWidth={3.5} />}
-      </span>
-      <input type="checkbox" className="sr-only" checked={checked} onChange={onChange} />
-      <span className={checked ? "font-medium" : ""}>{label}</span>
-    </label>
-  );
-}
-
-export function FilterSidebar({ search, toggleValue, update, onClear }) {
-  const isOn = (key, value) => (search[key] || "").split(",").filter(Boolean).includes(value);
   const activeBand = PRICE_BANDS.find((band) => String(band.min) === search.min && String(band.max) === search.max);
+
+  const renderFacet = (key) => {
+    const counts = key === "brand" ? brandCounts : countsFor(key);
+    return (
+      <Facet
+        key={key}
+        title={FILTER_LABELS[key] || key}
+        values={orderedValues(key, counts)}
+        counts={counts}
+        isOn={(value) => isOn(key, value)}
+        onToggle={(value) => toggleValue(key, value)}
+      />
+    );
+  };
 
   return (
     <div>
@@ -40,33 +94,53 @@ export function FilterSidebar({ search, toggleValue, update, onClear }) {
         </button>
       </div>
 
-      <Group title="מותג">
-        {BRAND_OPTIONS.map((brand) => (
-          <Option key={brand} label={brand} checked={isOn("brand", brand)} onChange={() => toggleValue("brand", brand)} />
+      <Group title="קטגוריות">
+        {selected && (
+          <Link
+            to="/shop"
+            search={{ ...search, category: selected.parent || undefined }}
+            className="flex items-center justify-between text-sm font-medium text-foreground hover:text-accent"
+          >
+            {selected.parent ? `כל ${getCategory(selected.parent)?.name}` : selected.name}
+            <span className="text-xs tabular-nums text-muted-foreground">
+              {categoryCount(selected.parent || selected.slug)}
+            </span>
+          </Link>
+        )}
+        {categoryLinks.map((category) => (
+          <Link
+            key={category.slug}
+            to="/shop"
+            search={{ ...search, category: category.slug }}
+            aria-current={category.slug === selected?.slug ? "page" : undefined}
+            className={
+              category.slug === selected?.slug
+                ? "flex items-center justify-between text-sm font-semibold text-foreground"
+                : "flex items-center justify-between text-sm text-muted-foreground hover:text-foreground"
+            }
+          >
+            {category.name}
+            <span className="text-xs tabular-nums text-muted-foreground">{categoryCount(category.slug)}</span>
+          </Link>
         ))}
       </Group>
 
-      <Group title="מדיום">
-        {MEDIUMS.map((medium) => (
-          <Option
-            key={medium}
-            label={MEDIUM_LABELS[medium] || medium}
-            checked={isOn("medium", medium)}
-            onChange={() => toggleValue("medium", medium)}
-          />
-        ))}
-      </Group>
+      {categoryFilters.map(renderFacet)}
+      {!categoryFilters.includes("technique") && renderFacet("technique")}
+      {renderFacet("brand")}
 
-      <Group title="רמת אמן">
-        {LEVELS.map((level) => (
-          <Option
-            key={level}
-            label={LEVEL_LABELS[level] || level}
-            checked={isOn("level", level)}
-            onChange={() => toggleValue("level", level)}
-          />
-        ))}
-      </Group>
+      {brands.length > 0 && (
+        <Facet
+          title={FILTER_LABELS.series}
+          values={orderedValues("series", seriesCounts)}
+          counts={seriesCounts}
+          isOn={(value) => isOn("series", value)}
+          onToggle={(value) => toggleValue("series", value)}
+        />
+      )}
+
+      {renderFacet("level")}
+      {renderFacet("packaging")}
 
       <Group title="מחיר">
         {PRICE_BANDS.map((band) => (

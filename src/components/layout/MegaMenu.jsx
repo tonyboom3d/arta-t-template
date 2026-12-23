@@ -2,14 +2,20 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { imageFor } from "@/lib/images";
+import { cn } from "@/lib/utils";
 
 export function MegaMenu({ group }) {
   if (!group) return null;
 
   return (
-    <div className="w-[920px] border border-border bg-background shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)]">
+    <div
+      className={cn(
+        "border border-border bg-background shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)]",
+        group.wide ? "w-[1180px] max-w-[calc(100vw-48px)]" : "w-[920px] max-w-[calc(100vw-48px)]"
+      )}
+    >
       <div className="flex">
-        <div className="flex flex-1 gap-8 px-8 py-7">
+        <div className={cn("flex flex-1 px-8 py-7", group.wide ? "gap-6" : "gap-8")}>
           {group.columns.map((column) => (
             <div key={column.title} className="min-w-0 flex-1">
               <p className="font-display text-base font-bold tracking-[0.04em] text-foreground">

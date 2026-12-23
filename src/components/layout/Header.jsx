@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import {
@@ -14,16 +14,19 @@ import { MegaMenu } from "@/components/layout/MegaMenu";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { SearchOverlay } from "@/components/layout/SearchOverlay";
 import { Image } from "@/components/ui/image";
-import { MEGA_GROUPS, NAV_LINKS } from "@/data/nav";
+import { MEGA_GROUPS, MORE_SECTIONS } from "@/data/nav";
+import { availableGroup, availableSections } from "@/lib/menu";
+import { useProducts } from "@/lib/useCatalog";
 import { LOGO_URL } from "@/lib/images";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
-// קבוצות התפריט הראשי — "מתנות" ו"מותגים" עברו לתפריט המשני
-const ROW_GROUPS = MEGA_GROUPS.filter((group) => group.label !== "מתנות" && group.label !== "מותגים");
+// שבעת פריטי התפריט הראשי — מתנות וערכות ומותגים יושבים תחת "עוד"
+const ROW_GROUPS = MEGA_GROUPS;
 
 export function Header() {
   const { count, wishlist, openCart } = useStore();
+  const { products } = useProducts();
   const [openGroup, setOpenGroup] = useState(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreTimer = useRef(null);
@@ -55,7 +58,14 @@ export function Header() {
     moreTimer.current = setTimeout(() => setMoreOpen(false), 160);
   };
 
-  const openGroupData = MEGA_GROUPS.find((group) => group.label === openGroup);
+  // קישור לדף בלי מוצרים לא מוצג; קבוצה בלי קישורים מציגה קישור אחד למדור שלה.
+  const openGroupData = openGroup
+    ? availableGroup(
+        MEGA_GROUPS.find((group) => group.label === openGroup),
+        products
+      )
+    : null;
+  const moreSections = availableSections(MORE_SECTIONS, products);
 
   // הפריט הנבחר בתפריט — אותה קטגוריה שנבחרה בקטלוג
   const location = useLocation();
@@ -146,16 +156,24 @@ export function Header() {
                     dir="rtl"
                     align="start"
                     sideOffset={6}
-                    className="w-52 text-right"
+                    className="max-h-[70vh] w-60 overflow-y-auto text-right"
                     onMouseEnter={openMore}
                     onMouseLeave={closeMore}
                   >
-                    {NAV_LINKS.map((link) => (
-                      <DropdownMenuItem key={link.label} asChild>
-                        <Link to={link.to} hash={link.hash} search={link.search}>
-                          {link.label}
-                        </Link>
-                      </DropdownMenuItem>
+                    {moreSections.map((section, index) => (
+                      <Fragment key={section.label}>
+                        {index > 0 && <DropdownMenuSeparator />}
+                        <DropdownMenuLabel className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                          {section.label}
+                        </DropdownMenuLabel>
+                        {section.links.map((link) => (
+                          <DropdownMenuItem key={link.label} asChild>
+                            <Link to={link.to || "/shop"} hash={link.hash} search={link.search}>
+                              {link.label}
+                            </Link>
+                          </DropdownMenuItem>
+                        ))}
+                      </Fragment>
                     ))}
                   </DropdownMenuContent>
                 </DropdownMenu>

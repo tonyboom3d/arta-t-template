@@ -7,7 +7,8 @@ import { SortSelect } from "@/components/shop/SortSelect";
 import { SearchRefine } from "@/components/shop/SearchRefine";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { useProducts } from "@/lib/useCatalog";
-import { CATEGORIES, LEVEL_LABELS, MEDIUM_LABELS } from "@/data/catalog";
+import { LEVEL_LABELS, MEDIUM_LABELS } from "@/data/catalog";
+import { FILTER_LABELS, getCategory, parentOf } from "@/data/taxonomy";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (search) => ({
@@ -16,8 +17,15 @@ export const Route = createFileRoute("/shop")({
     medium: search.medium,
     type: search.type,
     technique: search.technique,
+    subtype: search.subtype,
     brand: search.brand,
+    series: search.series,
     level: search.level,
+    packaging: search.packaging,
+    usage: search.usage,
+    material: search.material,
+    frame: search.frame,
+    format: search.format,
     min: search.min,
     max: search.max,
     inStock: search.inStock,
@@ -65,7 +73,7 @@ function ShopPage() {
   const clearAll = () =>
     navigate({
       to: "/shop",
-      search: { q: search.q, sort: search.sort },
+      search: { q: search.q, sort: search.sort, category: search.category },
       replace: true,
     });
 
@@ -74,16 +82,41 @@ function ShopPage() {
     const mediums = split(search.medium);
     const types = split(search.type);
     const levels = split(search.level);
-    const techniques = split(search.technique);
     const query = (search.q || "").trim().toLowerCase();
+    const selected = getCategory(search.category);
+
+    // מאפיין מרובה־ערכים מתחבר ב"או" בתוך הסינון, ו"וגם" בין סינונים שונים.
+    const matchesAttribute = (product, key, values) => {
+      if (!values.length) return true;
+      const value = product.attributes?.[key];
+      return Array.isArray(value) ? value.some((item) => values.includes(item)) : values.includes(value);
+    };
 
     const list = products.filter((product) => {
-      if (search.category && product.category !== search.category) return false;
+      if (selected) {
+        const inCategory = selected.parent
+          ? product.category === selected.slug
+          : parentOf(product.category)?.slug === selected.slug;
+        if (!inCategory) return false;
+      }
       if (mediums.length && !mediums.includes(product.medium)) return false;
       if (types.length && !types.includes(product.type)) return false;
-      if (brands.length && !brands.includes(product.brand)) return false;
-      if (levels.length && !product.levels.some((level) => levels.includes(level))) return false;
-      if (techniques.length && !product.techniques.some((tech) => techniques.includes(tech))) return false;
+      if (levels.length) {
+        const productLevel = product.attributes?.level;
+        const levelMatch = levels.some(
+          (level) => level === productLevel || LEVEL_LABELS[level] === productLevel
+        );
+        if (!levelMatch) return false;
+      }
+      if (!matchesAttribute(product, "technique", split(search.technique))) return false;
+      if (!matchesAttribute(product, "subtype", split(search.subtype))) return false;
+      if (!matchesAttribute(product, "brand", brands)) return false;
+      if (!matchesAttribute(product, "series", split(search.series))) return false;
+      if (!matchesAttribute(product, "packaging", split(search.packaging))) return false;
+      if (!matchesAttribute(product, "usage", split(search.usage))) return false;
+      if (!matchesAttribute(product, "material", split(search.material))) return false;
+      if (!matchesAttribute(product, "frame", split(search.frame))) return false;
+      if (!matchesAttribute(product, "format", split(search.format))) return false;
       if (search.inStock === "1" && !product.in_stock) return false;
       if (search.offers === "1" && !(product.compare_at_price > product.price)) return false;
       if (search.min && product.price < Number(search.min)) return false;
@@ -114,13 +147,22 @@ function ShopPage() {
     return [...list].sort((a, b) => a.sort_order - b.sort_order);
   }, [products, search]);
 
-  const categoryName = search.category
-    ? CATEGORIES.find((category) => category.slug === search.category)?.name || search.category
-    : null;
+  const category = getCategory(search.category);
+  const categoryName = category?.name || null;
+  const parentCategory = category?.parent ? getCategory(category.parent) : null;
+
+  const attributeChips = ["technique", "subtype", "series", "packaging", "usage", "material", "frame", "format"].flatMap(
+    (key) =>
+      split(search[key]).map((value) => ({
+        label: `${FILTER_LABELS[key] || key}: ${value}`,
+        clear: () => toggleValue(key, value),
+      }))
+  );
 
   const activeChips = [
     search.q && { label: `״${search.q}״`, clear: () => update({ q: undefined }) },
     categoryName && { label: categoryName, clear: () => update({ category: undefined }) },
+    ...attributeChips,
     ...split(search.brand).map((brand) => ({ label: brand, clear: () => toggleValue("brand", brand) })),
     ...split(search.medium).map((medium) => ({
       label: MEDIUM_LABELS[medium] || medium,
@@ -135,13 +177,23 @@ function ShopPage() {
     search.inStock === "1" && { label: "במלאי", clear: () => update({ inStock: undefined }) },
   ].filter(Boolean);
 
-  const sidebar = <FilterSidebar search={search} toggleValue={toggleValue} update={update} onClear={clearAll} />;
+  const sidebar = (
+    <FilterSidebar search={search} products={products} toggleValue={toggleValue} update={update} onClear={clearAll} />
+  );
 
   return (
     <div className="mx-auto w-full max-w-[1600px] px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
       <nav aria-label="נתיב ניווט" className="text-[11px] text-muted-foreground">
         <Link to="/" className="hover:text-foreground">דף הבית</Link>
         <span className="mx-2">/</span>
+        {parentCategory && (
+          <>
+            <Link to="/shop" search={{ category: parentCategory.slug }} className="hover:text-foreground">
+              {parentCategory.name}
+            </Link>
+            <span className="mx-2">/</span>
+          </>
+        )}
         <span className="text-foreground">{categoryName || "קטלוג"}</span>
       </nav>
 

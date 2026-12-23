@@ -38,7 +38,7 @@ function GoldenHighFlowPage() {
         <nav aria-label="נתיב ניווט" className="text-[11px] text-muted-foreground">
           <Link to="/" className="hover:text-foreground">דף הבית</Link>
           <span className="mx-2">/</span>
-          <Link to="/shop" search={{ category: "acrylics" }} className="hover:text-foreground">אקריליק</Link>
+          <Link to="/shop" search={{ category: "acrylic-paints" }} className="hover:text-foreground">צבעי אקריליק</Link>
           <span className="mx-2">/</span>
           <span className="text-foreground">Golden</span>
         </nav>

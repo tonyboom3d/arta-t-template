@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { MEGA_GROUPS, NAV_LINKS } from "@/data/nav";
+import { MEGA_GROUPS, MORE_SECTIONS } from "@/data/nav";
 
 export function MobileNav({ open, onOpenChange }) {
   return (
@@ -39,23 +39,36 @@ export function MobileNav({ open, onOpenChange }) {
                 </AccordionContent>
               </AccordionItem>
             ))}
+
+            {MORE_SECTIONS.map((section) => (
+              <AccordionItem key={section.label} value={section.label} className="border-border">
+                <AccordionTrigger className="py-4 text-lg font-medium hover:no-underline">
+                  {section.label}
+                </AccordionTrigger>
+                <AccordionContent className="pb-3">
+                  <ul className="space-y-2.5 pr-1">
+                    {section.links.map((link) => (
+                      <li key={`${section.label}-${link.label}`}>
+                        <Link
+                          to={link.to || "/shop"}
+                          hash={link.hash}
+                          search={link.search}
+                          onClick={() => onOpenChange(false)}
+                          className="flex items-center justify-between text-base text-muted-foreground"
+                        >
+                          {link.label}
+                          <ChevronLeft className="h-3 w-3" strokeWidth={2} />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
           </Accordion>
 
           <div className="mt-4 border-t border-border pt-4">
             <ul className="space-y-3">
-              {NAV_LINKS.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    to={link.to}
-                    hash={link.hash}
-                    search={link.search}
-                    onClick={() => onOpenChange(false)}
-                    className="text-base font-medium"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
               <li>
                 <Link to="/wishlist" onClick={() => onOpenChange(false)} className="text-base font-medium">
                   מוצרים שמורים

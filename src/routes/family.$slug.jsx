@@ -32,7 +32,7 @@ function FamilyPage() {
   const complementary = useMemo(
     () =>
       allProducts
-        .filter((product) => !product.family && (product.type === "paint" || product.category === "paper-surfaces"))
+        .filter((product) => !product.family && (product.type === "paint" || product.category === "paper-pads"))
         .slice(0, 8),
     [allProducts]
   );
