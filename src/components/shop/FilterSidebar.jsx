@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { PRICE_BANDS } from "@/data/catalog";
 import {
   CATEGORY_FILTERS,
   FILTER_LABELS,
@@ -13,6 +12,7 @@ import {
   subtreeOf,
 } from "@/data/taxonomy";
 import { Facet, Group, Option } from "@/components/shop/FilterGroup";
+import { PriceRange } from "@/components/shop/PriceRange";
 
 const split = (value) => (value ? String(value).split(",").filter(Boolean) : []);
 
@@ -69,7 +69,9 @@ export function FilterSidebar({ search, products, toggleValue, update, onClear }
     "series",
     brands.length ? scope.filter((product) => brands.includes(product.attributes?.brand)) : []
   );
-  const activeBand = PRICE_BANDS.find((band) => String(band.min) === search.min && String(band.max) === search.max);
+  const prices = scope.map((product) => product.price).filter((price) => Number.isFinite(price));
+  const priceFloor = prices.length ? Math.floor(Math.min(...prices) / 10) * 10 : 0;
+  const priceCeiling = prices.length ? Math.ceil(Math.max(...prices) / 10) * 10 : 1000;
 
   const renderFacet = (key) => {
     const counts = key === "brand" ? brandCounts : countsFor(key);
@@ -143,20 +145,13 @@ export function FilterSidebar({ search, products, toggleValue, update, onClear }
       {renderFacet("packaging")}
 
       <Group title="מחיר">
-        {PRICE_BANDS.map((band) => (
-          <Option
-            key={band.label}
-            label={band.label}
-            checked={activeBand?.label === band.label}
-            onChange={() =>
-              update(
-                activeBand?.label === band.label
-                  ? { min: undefined, max: undefined }
-                  : { min: String(band.min), max: String(band.max) }
-              )
-            }
-          />
-        ))}
+        <PriceRange
+          floor={priceFloor}
+          ceiling={priceCeiling}
+          min={search.min}
+          max={search.max}
+          onChange={update}
+        />
       </Group>
 
       <Group title="זמינות">
