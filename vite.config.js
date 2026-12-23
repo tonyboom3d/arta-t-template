@@ -24,6 +24,7 @@ const BROWSER_PREBUNDLE = [
 ];
 
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS === "true" ? "/arta-t-template/" : "/",
   optimizeDeps: { include: [...PREBUNDLE, ...BROWSER_PREBUNDLE] },
   environments: {
     ssr: {

@@ -26,6 +26,10 @@ base44 deploy         # or publish from the Base44 builder
 
 There is no `index.html`: the HTML document is rendered on the server from `src/routes/__root.jsx`. The build runs through the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), so dev and build both execute server code in `workerd`.
 
+## GitHub Pages
+
+Pushing to `main` runs the GitHub Pages workflow and publishes the prerendered UI at https://tonyboom3d.github.io/arta-t-template/. The Pages build uses the repository subpath for static assets and client-side routes. Features that need the Base44 backend still require a Base44 deployment.
+
 ## How the pieces fit
 
 - **Pages** are files in `src/routes/`. A route's `loader` runs on the server for a document request and in the browser for a client navigation; `Route.useLoaderData()` gives the component the resolved data.
