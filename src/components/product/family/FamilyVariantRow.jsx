@@ -23,43 +23,43 @@ export function FamilyVariantRow({ product }) {
     setTimeout(() => setJustAdded(false), 1600);
   };
 
-  const addButton = (
-    <button
-      type="button"
-      onClick={handleAdd}
-      aria-label={`הוספת ${product.name} לסל`}
-      className={cn(
-        "grid h-10 w-10 shrink-0 place-items-center border transition-colors",
-        added
-          ? "border-accent bg-accent text-accent-foreground hover:bg-accent/90"
-          : "border-border text-foreground hover:border-accent hover:text-accent"
-      )}
-    >
+  const addButton =
+  <button
+    type="button"
+    onClick={handleAdd}
+    aria-label={`הוספת ${product.name} לסל`}
+    className={cn(
+      "grid h-10 w-10 shrink-0 place-items-center border transition-colors",
+      added ?
+      "border-accent bg-accent text-accent-foreground hover:bg-accent/90" :
+      "border-border text-foreground hover:border-accent hover:text-accent"
+    )}>
+    
       {added ? <Check className="h-4 w-4" strokeWidth={3} /> : <Plus className="h-4 w-4" strokeWidth={2.25} />}
-    </button>
-  );
+    </button>;
 
-  const wishButton = (
-    <button
-      type="button"
-      onClick={() => toggleWishlist(product.slug)}
-      aria-label={wished ? `הסרת ${product.name} מהמועדפים` : `שמירת ${product.name} במועדפים`}
-      aria-pressed={wished}
-      className={cn(
-        "grid h-10 w-10 shrink-0 place-items-center border transition-colors",
-        wished ? "border-accent text-accent" : "border-border text-foreground hover:border-accent hover:text-accent"
-      )}
-    >
+
+  const wishButton =
+  <button
+    type="button"
+    onClick={() => toggleWishlist(product.slug)}
+    aria-label={wished ? `הסרת ${product.name} מהמועדפים` : `שמירת ${product.name} במועדפים`}
+    aria-pressed={wished}
+    className={cn(
+      "grid h-10 w-10 shrink-0 place-items-center border transition-colors hidden",
+      wished ? "border-accent text-accent" : "border-border text-foreground hover:border-accent hover:text-accent"
+    )}>
+    
       <Heart className={cn("h-4 w-4", wished && "fill-accent")} strokeWidth={1.75} />
-    </button>
-  );
+    </button>;
 
-  const rowActions = (
-    <div className="flex shrink-0 items-center gap-2">
+
+  const rowActions =
+  <div className="flex shrink-0 items-center gap-2">
       {addButton}
       {wishButton}
-    </div>
-  );
+    </div>;
+
 
   return (
     <>
@@ -67,11 +67,11 @@ export function FamilyVariantRow({ product }) {
       <div className="hidden items-center gap-4 border-b border-border py-4 lg:grid lg:grid-cols-[minmax(0,2.6fr)_auto_minmax(0,0.8fr)_minmax(0,0.6fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,0.9fr)]">
         <div className="flex min-w-0 items-center gap-4">
           <Link to="/product/$slug" params={{ slug: product.slug }} className="block h-16 w-16 shrink-0 overflow-hidden bg-secondary">
-            {image ? (
-              <Image src={image} alt={product.name} className="h-full w-full object-cover" />
-            ) : (
-              <span className="grid h-full w-full place-items-center text-[10px] text-muted-foreground">{product.brand}</span>
-            )}
+            {image ?
+            <Image src={image} alt={product.name} className="h-full w-full object-cover" /> :
+
+            <span className="grid h-full w-full place-items-center text-[10px] text-muted-foreground">{product.brand}</span>
+            }
           </Link>
 
           <div className="min-w-0">
@@ -79,8 +79,8 @@ export function FamilyVariantRow({ product }) {
             <Link
               to="/product/$slug"
               params={{ slug: product.slug }}
-              className="mt-1 block text-sm font-medium leading-snug transition-colors hover:text-accent"
-            >
+              className="mt-1 block text-sm font-medium leading-snug transition-colors hover:text-accent">
+              
               {product.name}
             </Link>
             <RatingStars rating={product.rating} count={product.review_count} size={11} className="mt-1.5" />
@@ -103,11 +103,11 @@ export function FamilyVariantRow({ product }) {
       {/* מסך צר — כרטיס */}
       <div className="flex items-start gap-4 border-b border-border py-4 lg:hidden">
         <Link to="/product/$slug" params={{ slug: product.slug }} className="block h-[72px] w-[72px] shrink-0 overflow-hidden bg-secondary">
-          {image ? (
-            <Image src={image} alt={product.name} className="h-full w-full object-cover" />
-          ) : (
-            <span className="grid h-full w-full place-items-center text-[10px] text-muted-foreground">{product.brand}</span>
-          )}
+          {image ?
+          <Image src={image} alt={product.name} className="h-full w-full object-cover" /> :
+
+          <span className="grid h-full w-full place-items-center text-[10px] text-muted-foreground">{product.brand}</span>
+          }
         </Link>
 
         <div className="min-w-0 flex-1">
@@ -126,6 +126,6 @@ export function FamilyVariantRow({ product }) {
 
         {rowActions}
       </div>
-    </>
-  );
+    </>);
+
 }

@@ -49,14 +49,14 @@ export function FamilyPurchasePanel({ family, products }) {
 
       <div className="mt-5 flex flex-wrap items-baseline gap-3 tabular-nums">
         <span className="font-display text-2xl font-bold">{money(active.price)}</span>
-        {compareAt && compareAt > active.price && (
-          <>
+        {compareAt && compareAt > active.price &&
+        <>
             <span className="text-sm text-muted-foreground line-through">{money(compareAt)}</span>
             <span className="bg-highlight px-2 py-0.5 text-[10px] font-semibold text-highlight-foreground">
               חיסכון {money(compareAt - active.price)}
             </span>
           </>
-        )}
+        }
         <span className="text-[11px] text-muted-foreground">
           הסדרה כולה: {money(from)}–{money(to)}
         </span>
@@ -65,23 +65,23 @@ export function FamilyPurchasePanel({ family, products }) {
       <div className="mt-7">
         <p className="text-[10px] font-semibold tracking-[0.12em] text-muted-foreground">צורה</p>
         <div className="mt-3 grid grid-cols-3 gap-2">
-          {family.shapes.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => pickShape(item.key)}
-              aria-pressed={shape === item.key}
-              className={cn(
-                "border px-3 py-3 text-right transition-colors",
-                shape === item.key
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border hover:border-primary"
-              )}
-            >
+          {family.shapes.map((item) =>
+          <button
+            key={item.key}
+            type="button"
+            onClick={() => pickShape(item.key)}
+            aria-pressed={shape === item.key}
+            className={cn(
+              "border px-3 py-3 text-right transition-colors",
+              shape === item.key ?
+              "border-primary bg-primary text-primary-foreground" :
+              "border-border hover:border-primary"
+            )}>
+            
               <span className="block text-xs font-semibold">{item.label}</span>
               <span className="mt-0.5 block text-[10px] opacity-60">סדרה {item.series}</span>
             </button>
-          ))}
+          )}
         </div>
         <p className="mt-2 text-[11px] text-muted-foreground">
           {family.shapes.find((item) => item.key === shape)?.description}
@@ -94,23 +94,23 @@ export function FamilyPurchasePanel({ family, products }) {
           <p className="text-xs font-medium">{active.variant.size}</p>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
-          {variants.map((product, index) => (
-            <button
-              key={product.slug}
-              type="button"
-              onClick={() => setSizeIndex(index)}
-              aria-pressed={sizeIndex === index}
-              className={cn(
-                "border px-3.5 py-2 text-xs transition-colors",
-                sizeIndex === index
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border hover:border-primary"
-              )}
-            >
+          {variants.map((product, index) =>
+          <button
+            key={product.slug}
+            type="button"
+            onClick={() => setSizeIndex(index)}
+            aria-pressed={sizeIndex === index}
+            className={cn(
+              "border px-3.5 py-2 text-xs transition-colors",
+              sizeIndex === index ?
+              "border-primary bg-primary text-primary-foreground" :
+              "border-border hover:border-primary"
+            )}>
+            
               <span>{product.variant.size}</span>
               <span className="ms-2 opacity-60 tabular-nums">{money(product.price)}</span>
             </button>
-          ))}
+          )}
         </div>
       </div>
 
@@ -120,8 +120,8 @@ export function FamilyPurchasePanel({ family, products }) {
             type="button"
             onClick={() => setQty((value) => Math.max(1, value - 1))}
             aria-label="הפחתת כמות"
-            className="grid h-12 w-10 place-items-center text-muted-foreground hover:text-foreground"
-          >
+            className="grid h-12 w-10 place-items-center text-muted-foreground hover:text-foreground">
+            
             <Minus className="h-3.5 w-3.5" strokeWidth={2} />
           </button>
           <span className="w-8 text-center text-sm tabular-nums">{qty}</span>
@@ -129,17 +129,17 @@ export function FamilyPurchasePanel({ family, products }) {
             type="button"
             onClick={() => setQty((value) => value + 1)}
             aria-label="הגדלת כמות"
-            className="grid h-12 w-10 place-items-center text-muted-foreground hover:text-foreground"
-          >
+            className="grid h-12 w-10 place-items-center text-muted-foreground hover:text-foreground">
+            
             <Plus className="h-3.5 w-3.5" strokeWidth={2} />
           </button>
         </div>
         <CtaButton
           onClick={() =>
-            addItem(active, { size: { label: active.variant.size, price: active.price }, qty })
+          addItem(active, { size: { label: active.variant.size, price: active.price }, qty })
           }
-          className="flex-1"
-        >
+          className="flex-1">
+          
           הוספה לסל · {money(active.price * qty)}
         </CtaButton>
         <button
@@ -147,18 +147,18 @@ export function FamilyPurchasePanel({ family, products }) {
           onClick={() => toggleWishlist(active.slug)}
           aria-pressed={wished}
           aria-label={wished ? "הסרה מהמועדפים" : "שמירה במועדפים"}
-          className="grid h-12 w-12 shrink-0 place-items-center border border-border transition-colors hover:border-accent hover:text-accent"
-        >
+          className="grid h-12 w-12 shrink-0 place-items-center border border-border transition-colors hover:border-accent hover:text-accent">
+          
           <Heart className={cn("h-4 w-4", wished && "fill-accent text-accent")} strokeWidth={1.5} />
         </button>
       </div>
 
       <div className="mt-5 grid gap-2 text-[11px] text-muted-foreground sm:grid-cols-2">
-        <p className="flex items-center gap-2">
+        <p className="flex items-center gap-2 hidden">
           <Truck className="h-3.5 w-3.5" strokeWidth={1.75} />
           משלוח חינם מעל ₪299
         </p>
-        <p className="flex items-center gap-2">
+        <p className="flex items-center gap-2 hidden">
           <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
           החזרה תוך 30 יום על מוצר סגור
         </p>
@@ -170,12 +170,12 @@ export function FamilyPurchasePanel({ family, products }) {
           <AccordionContent className="pb-4">
             <p className="text-sm leading-relaxed text-muted-foreground">{family.description}</p>
             <ul className="mt-4 space-y-2">
-              {family.highlights.map((item) => (
-                <li key={item} className="flex gap-2 text-[13px] leading-relaxed">
+              {family.highlights.map((item) =>
+              <li key={item} className="flex gap-2 text-[13px] leading-relaxed">
                   <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent" />
                   {item}
                 </li>
-              ))}
+              )}
             </ul>
           </AccordionContent>
         </AccordionItem>
@@ -184,17 +184,17 @@ export function FamilyPurchasePanel({ family, products }) {
           <AccordionContent className="pb-4">
             <table className="w-full table-fixed text-sm">
               <tbody>
-                {family.specs.map((spec) => (
-                  <tr key={spec.label} className="border-b border-border last:border-b-0">
+                {family.specs.map((spec) =>
+                <tr key={spec.label} className="border-b border-border last:border-b-0">
                     <th
-                      scope="row"
-                      className="w-[42%] py-2 pe-4 text-start align-top font-normal text-muted-foreground"
-                    >
+                    scope="row"
+                    className="w-[42%] py-2 pe-4 text-start align-top font-normal text-muted-foreground">
+                    
                       {spec.label}
                     </th>
                     <td className="break-words py-2 text-start align-top font-medium">{spec.value}</td>
                   </tr>
-                ))}
+                )}
               </tbody>
             </table>
           </AccordionContent>
@@ -207,6 +207,6 @@ export function FamilyPurchasePanel({ family, products }) {
           </AccordionContent>
         </AccordionItem>
       </Accordion>
-    </div>
-  );
+    </div>);
+
 }
